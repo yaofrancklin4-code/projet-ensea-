@@ -1,0 +1,89 @@
+﻿{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Résultats - ENSEA{% endblock %}
+{% block content %}
+
+<div class="container">
+  <h1 class="section-title">Consultation des Résultats</h1>
+  <p style="text-align:center;color:var(--muted);font-size:1.1rem;margin-bottom:40px">
+    Consultez les résultats du concours d'entrée en saisissant votre numéro de candidat.
+  </p>
+
+  <div style="max-width:600px;margin:0 auto">
+    <div style="background:white;padding:40px;border-radius:16px;box-shadow:0 4px 20px rgba(30,58,138,0.08)">
+      <form method="get" action="">
+        <div class="form-group">
+          <label for="numero"> Numéro de candidat</label>
+          <input type="text" id="numero" name="numero" placeholder="Ex: ENSEA2025-001234" required>
+        </div>
+        <div class="form-group">
+          <label for="nom"> Nom de famille</label>
+          <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+        </div>
+        <button type="submit" class="btn" style="width:100%;padding:14px;font-size:1.05rem">
+          Consulter mes résultats
+        </button>
+      </form>
+    </div>
+
+    <div class="alert alert-info" style="margin-top:24px">
+      <strong> Information :</strong> Les résultats sont publiés dans les 48h suivant les épreuves. Vous recevrez également une notification par email.
+    </div>
+
+    <!-- Exemple de résultat (à afficher conditionnellement) -->
+    {% if show_result %}
+    <div style="margin-top:32px;padding:32px;background:linear-gradient(135deg,#d1fae5 0%,#a7f3d0 100%);border-radius:16px;border-left:6px solid var(--success)">
+      <h2 style="color:#065f46;margin-bottom:16px"> Félicitations !</h2>
+      <p style="color:#047857;font-size:1.1rem;margin-bottom:20px">
+        <strong>{{ candidat_nom }}</strong>, vous êtes <strong>ADMIS(E)</strong> au concours d'entrée ENSEA 2025.
+      </p>
+      <div style="background:white;padding:20px;border-radius:10px;margin-top:20px">
+        <p><strong>Numéro :</strong> {{ numero_candidat }}</p>
+        <p><strong>Filière :</strong> {{ filiere }}</p>
+        <p><strong>Rang :</strong> {{ rang }}</p>
+        <p><strong>Note finale :</strong> {{ note }}/20</p>
+      </div>
+      <div style="margin-top:24px;text-align:center">
+        <a href="#" class="btn">Télécharger l'attestation</a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div style="margin-top:60px">
+    <h2 class="section-title">Calendrier des résultats</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon"></div>
+        <h3>Épreuves écrites</h3>
+        <p><strong>Date :</strong> 15-17 Juillet 2025</p>
+        <p>Résultats publiés le <strong>25 Juillet 2025</strong></p>
+      </div>
+      <div class="card">
+        <div class="icon">�</div>
+        <h3>Épreuves orales</h3>
+        <p><strong>Date :</strong> 5-10 Août 2025</p>
+        <p>Résultats publiés le <strong>15 Août 2025</strong></p>
+      </div>
+      <div class="card">
+        <div class="icon">�</div>
+        <h3>Résultats définitifs</h3>
+        <p><strong>Date :</strong> 20 Août 2025</p>
+        <p>Liste des admis et procédure d'inscription</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:48px;padding:32px;background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%);border-radius:16px">
+    <h3 style="color:var(--primary);margin-bottom:16px">� Prochaines étapes pour les admis</h3>
+    <ol style="color:var(--muted);line-height:2;font-size:1.05rem">
+      <li>Télécharger votre attestation d'admission</li>
+      <li>Constituer votre dossier d'inscription administrative</li>
+      <li>Régler les frais de scolarité avant la date limite</li>
+      <li>Participer à la journée d'intégration (1er Septembre 2025)</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}
+
+

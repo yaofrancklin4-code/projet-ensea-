@@ -1,0 +1,78 @@
+﻿{% extends 'app/base.html' %}
+{% block title %}Statistiques - ENSEA{% endblock %}
+{% block content %}
+
+<div class="container">
+  <h1 class="section-title"> Statistiques des inscriptions</h1>
+  
+  <div class="stats">
+    <div class="stat-card">
+      <h2>{{ total_registrations }}</h2>
+      <p>Inscriptions totales</p>
+    </div>
+    <div class="stat-card">
+      <h2>{{ validated_count }}</h2>
+      <p>Dossiers validés</p>
+    </div>
+    <div class="stat-card">
+      <h2>{{ pending_count }}</h2>
+      <p>En attente</p>
+    </div>
+    <div class="stat-card">
+      <h2>{{ complete_percentage }}%</h2>
+      <p>Dossiers complets</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px">
+    <div class="card">
+      <h3> Inscriptions par filière</h3>
+      <div style="margin-top:20px">
+        {% for concours, count in by_concours.items %}
+        <div style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+            <span>{{ concours }}</span>
+            <strong>{{ count }}</strong>
+          </div>
+          <div style="background:#e0f2fe;height:8px;border-radius:4px;overflow:hidden">
+            <div style="background:var(--primary);height:100%;width:{{ count|floatformat:0 }}%;transition:width 1s"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3> Inscriptions récentes</h3>
+      <div style="margin-top:20px">
+        {% for reg in recent_registrations %}
+        <div style="padding:12px;background:#f8fafc;border-radius:8px;margin-bottom:12px;border-left:3px solid var(--primary)">
+          <div style="display:flex;justify-content:space-between">
+            <strong>{{ reg.get_full_name }}</strong>
+            <span class="badge badge-primary" style="font-size:0.75rem">{{ reg.concours }}</span>
+          </div>
+          <div style="color:var(--muted);font-size:0.85rem;margin-top:4px">
+            {{ reg.created_at|date:"d/m/Y H:i" }}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const bars = document.querySelectorAll('[style*="width:"]');
+  bars.forEach(bar => {
+    const width = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(() => {
+      bar.style.width = width;
+    }, 100);
+  });
+});
+</script>
+{% endblock %}
+
+

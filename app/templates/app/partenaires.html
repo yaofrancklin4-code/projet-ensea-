@@ -1,0 +1,79 @@
+{% extends 'app/base.html' %}
+{% block title %}Partenaires - ENSEA{% endblock %}
+{% block content %}
+
+<div class="hero" style="padding:60px 40px">
+  <div style="text-align:center;width:100%">
+    <h1>Nos Partenaires</h1>
+    <p style="font-size:1.2rem">Un réseau international d'excellence</p>
+  </div>
+</div>
+
+<div class="container">
+  <h2 class="section-title">Partenaires académiques</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-bottom:48px">
+    <div class="card" style="text-align:center">
+      <h3>Université Paris-Dauphine</h3>
+      <p style="color:var(--muted)">France - Économie</p>
+      <span class="badge badge-primary">Échanges étudiants</span>
+    </div>
+    <div class="card" style="text-align:center">
+      <h3>Université de Montréal</h3>
+      <p style="color:var(--muted)">Canada - Statistiques</p>
+      <span class="badge badge-success">Double diplôme</span>
+    </div>
+    <div class="card" style="text-align:center">
+      <h3>LSE London</h3>
+      <p style="color:var(--muted)">Royaume-Uni - Économie</p>
+      <span class="badge badge-primary">Recherche</span>
+    </div>
+    <div class="card" style="text-align:center">
+      <h3>Université Laval</h3>
+      <p style="color:var(--muted)">Canada - Statistiques</p>
+      <span class="badge badge-success">Formation continue</span>
+    </div>
+  </div>
+
+  <h2 class="section-title">Partenaires institutionnels</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-bottom:48px">
+    <div class="card" style="text-align:center">
+      <h3>Banque Mondiale</h3>
+      <p style="color:var(--muted)">Projets de recherche</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <h3>FMI</h3>
+      <p style="color:var(--muted)">Formations spécialisées</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <h3>BCEAO</h3>
+      <p style="color:var(--muted)">Études économiques</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <h3>INS Côte d'Ivoire</h3>
+      <p style="color:var(--muted)">Statistiques nationales</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Partenaires entreprises</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+    <div style="background:white;padding:20px;border-radius:12px;text-align:center;border:2px solid var(--border)">
+      <strong>INS Côte d'Ivoire</strong>
+    </div>
+    <div style="background:white;padding:20px;border-radius:12px;text-align:center;border:2px solid var(--border)">
+      <strong>BCEAO</strong>
+    </div>
+    <div style="background:white;padding:20px;border-radius:12px;text-align:center;border:2px solid var(--border)">
+      <strong>Banque Mondiale</strong>
+    </div>
+    <div style="background:white;padding:20px;border-radius:12px;text-align:center;border:2px solid var(--border)">
+      <strong>NSIA Banque</strong>
+    </div>
+    <div style="background:white;padding:20px;border-radius:12px;text-align:center;border:2px solid var(--border)">
+      <strong>Deloitte</strong>
+    </div>
+    <div style="background:white;padding:20px;border-radius:12px;text-align:center;border:2px solid var(--border)">
+      <strong>Ernst & Young</strong>
+    </div>
+  </div>
+</div>
+{% endblock %}

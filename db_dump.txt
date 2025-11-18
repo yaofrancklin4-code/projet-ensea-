@@ -1,0 +1,263 @@
+================================================================================
+BASE DE DONNEES SQLite3 - ENSEA
+================================================================================
+
+NOMBRE DE TABLES: 13
+
+
+================================================================================
+TABLE: app_athlete
+================================================================================
+
+COLONNES:
+  - id (INTEGER)
+  - name (varchar(100))
+  - sport (varchar(100))
+  - description (TEXT)
+  - date_of_birth (date)
+
+NOMBRE DE LIGNES: 0
+
+================================================================================
+TABLE: app_registration
+================================================================================
+
+COLONNES:
+  - id (INTEGER)
+  - first_name (varchar(100))
+  - last_name (varchar(100))
+  - date_of_birth (date)
+  - email (varchar(254))
+  - phone (varchar(50))
+  - address (TEXT)
+  - concours (varchar(200))
+  - other_info (TEXT)
+  - photo (varchar(100))
+  - created_at (datetime)
+  - status (varchar(20))
+  - updated_at (datetime)
+  - bac_mention (varchar(50))
+  - bac_school (varchar(200))
+  - bac_series (varchar(10))
+  - bac_year (INTEGER)
+  - city (varchar(100))
+  - emergency_contact (varchar(100))
+  - emergency_phone (varchar(50))
+  - gender (varchar(10))
+  - nationality (varchar(50))
+  - place_of_birth (varchar(100))
+  - postal_code (varchar(20))
+
+NOMBRE DE LIGNES: 3
+
+DONNEES:
+--------------------------------------------------------------------------------
+id: 1
+first_name: Satoru
+last_name: YAO
+date_of_birth: 2010-12-25
+email: franckliny77@gmail.com
+phone: 0501707887
+address: zdncvlzknvzklnvzl
+concours: Ingénieur Statiticien Economiste
+other_info: dkvnzdinedizv
+photo: photos/2025/11/WhatsApp_Image_2025-11-15_à_12.45.13_4d95a654.jpg
+created_at: 2025-11-15 12:49:24.083035
+status: PENDING
+updated_at: 2025-11-15 12:49:24.083135
+bac_mention: 
+bac_school: 
+bac_series: 
+bac_year: None
+city: Abidjan
+emergency_contact: 
+emergency_phone: 
+gender: 
+nationality: Ivoirienne
+place_of_birth: 
+postal_code: 
+--------------------------------------------------------------------------------
+id: 2
+first_name: Satoru
+last_name: YAO
+date_of_birth: 2010-12-25
+email: rileyfrancklin@gmail.com
+phone: 0501707887
+address: ABIDJAN
+concours: Ingénieur Statiticien Economiste
+other_info: je veux etre ingénieur STATITICIEN
+photo: photos/2025/11/WhatsApp_Image_2025-11-15_à_12_bBpxrQK.45.13_4d95a654.jpg
+created_at: 2025-11-15 12:56:37.791484
+status: PENDING
+updated_at: 2025-11-15 12:56:37.791750
+bac_mention: 
+bac_school: 
+bac_series: 
+bac_year: None
+city: Abidjan
+emergency_contact: 
+emergency_phone: 
+gender: 
+nationality: Ivoirienne
+place_of_birth: 
+postal_code: 
+--------------------------------------------------------------------------------
+id: 3
+first_name: Satoru
+last_name: YAO
+date_of_birth: 2010-12-25
+email: othniel.yao2024@esatic.edu.ci
+phone: 0501707887
+address: Abidjan
+concours: Ingénieur Statiticien Economiste
+other_info: je suis ingénieur RIT
+photo: photos/2025/11/WhatsApp_Image_2025-11-15_à_13.07.37_a161dadf.jpg
+created_at: 2025-11-15 13:08:59.486282
+status: PENDING
+updated_at: 2025-11-15 13:08:59.486331
+bac_mention: 
+bac_school: 
+bac_series: 
+bac_year: None
+city: Abidjan
+emergency_contact: 
+emergency_phone: 
+gender: 
+nationality: Ivoirienne
+place_of_birth: 
+postal_code: 
+--------------------------------------------------------------------------------
+
+================================================================================
+TABLE: auth_group
+================================================================================
+
+COLONNES:
+  - id (INTEGER)
+  - name (varchar(150))
+
+NOMBRE DE LIGNES: 0
+
+================================================================================
+TABLE: auth_group_permissions
+================================================================================
+
+COLONNES:
+  - id (INTEGER)
+  - group_id (INTEGER)
+  - permission_id (INTEGER)
+
+NOMBRE DE LIGNES: 0
+
+================================================================================
+TABLE: auth_permission
+================================================================================
+
+COLONNES:
+  - id (INTEGER)
+  - content_type_id (INTEGER)
+  - codename (varchar(100))
+  - name (varchar(255))
+
+NOMBRE DE LIGNES: 32
+
+================================================================================
+TABLE: auth_user
+================================================================================
+
+COLONNES:
+  - id (INTEGER)
+  - password (varchar(128))
+  - last_login (datetime)
+  - is_superuser (bool)
+  - username (varchar(150))
+  - last_name (varchar(150))
+  - email (varchar(254))
+  - is_staff (bool)
+  - is_active (bool)
+  - date_joined (datetime)
+  - first_name (varchar(150))
+
+NOMBRE DE LIGNES: 2
+
+================================================================================
+TABLE: auth_user_groups
+================================================================================
+
+COLONNES:
+  - id (INTEGER)
+  - user_id (INTEGER)
+  - group_id (INTEGER)
+
+NOMBRE DE LIGNES: 0
+
+================================================================================
+TABLE: auth_user_user_permissions
+================================================================================
+
+COLONNES:
+  - id (INTEGER)
+  - user_id (INTEGER)
+  - permission_id (INTEGER)
+
+NOMBRE DE LIGNES: 0
+
+================================================================================
+TABLE: django_admin_log
+================================================================================
+
+COLONNES:
+  - id (INTEGER)
+  - object_id (TEXT)
+  - object_repr (varchar(200))
+  - action_flag (smallint unsigned)
+  - change_message (TEXT)
+  - content_type_id (INTEGER)
+  - user_id (INTEGER)
+  - action_time (datetime)
+
+NOMBRE DE LIGNES: 0
+
+================================================================================
+TABLE: django_content_type
+================================================================================
+
+COLONNES:
+  - id (INTEGER)
+  - app_label (varchar(100))
+  - model (varchar(100))
+
+NOMBRE DE LIGNES: 8
+
+================================================================================
+TABLE: django_migrations
+================================================================================
+
+COLONNES:
+  - id (INTEGER)
+  - app (varchar(255))
+  - name (varchar(255))
+  - applied (datetime)
+
+NOMBRE DE LIGNES: 22
+
+================================================================================
+TABLE: django_session
+================================================================================
+
+COLONNES:
+  - session_key (varchar(40))
+  - session_data (TEXT)
+  - expire_date (datetime)
+
+NOMBRE DE LIGNES: 1
+
+================================================================================
+TABLE: sqlite_sequence
+================================================================================
+
+COLONNES:
+  - name ()
+  - seq ()
+
+NOMBRE DE LIGNES: 7

@@ -1,0 +1,63 @@
+{% extends 'app/base.html' %}
+{% block title %}Actualités - ENSEA{% endblock %}
+{% block content %}
+
+<div class="hero" style="padding:60px 40px">
+  <div style="text-align:center;width:100%">
+    <h1>Actualités ENSEA</h1>
+    <p style="font-size:1.2rem">Restez informé des dernières nouvelles de l'école</p>
+  </div>
+</div>
+
+<div class="container">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px">
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=500" alt="Actualité" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:16px">
+      <span class="badge badge-primary" style="margin-bottom:12px">15 Jan 2025</span>
+      <h3>Rentrée académique 2025</h3>
+      <p>La rentrée académique est prévue pour le 15 janvier 2025. Tous les nouveaux étudiants sont invités à se présenter.</p>
+      <a href="#" class="btn-outline" style="text-decoration:none;padding:10px 20px;display:inline-block;margin-top:12px">Lire plus</a>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=500" alt="Actualité" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:16px">
+      <span class="badge badge-success" style="margin-bottom:12px">10 Jan 2025</span>
+      <h3>Nouveau partenariat international</h3>
+      <p>L'ENSEA signe un accord de coopération avec l'Université Paris-Dauphine pour des échanges académiques.</p>
+      <a href="#" class="btn-outline" style="text-decoration:none;padding:10px 20px;display:inline-block;margin-top:12px">Lire plus</a>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=500" alt="Actualité" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:16px">
+      <span class="badge badge-warning" style="margin-bottom:12px">05 Jan 2025</span>
+      <h3>Conférence sur l'IA et les statistiques</h3>
+      <p>Une conférence internationale sur l'intelligence artificielle appliquée aux statistiques se tiendra le 20 janvier.</p>
+      <a href="#" class="btn-outline" style="text-decoration:none;padding:10px 20px;display:inline-block;margin-top:12px">Lire plus</a>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=500" alt="Actualité" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:16px">
+      <span class="badge badge-primary" style="margin-bottom:12px">28 Déc 2024</span>
+      <h3>Résultats du concours 2024</h3>
+      <p>Les résultats du concours d'entrée 2024 sont disponibles. Félicitations à tous les admis!</p>
+      <a href="#" class="btn-outline" style="text-decoration:none;padding:10px 20px;display:inline-block;margin-top:12px">Lire plus</a>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500" alt="Actualité" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:16px">
+      <span class="badge badge-success" style="margin-bottom:12px">20 Déc 2024</span>
+      <h3>Journée portes ouvertes</h3>
+      <p>Venez découvrir l'ENSEA lors de notre journée portes ouvertes le 30 janvier 2025.</p>
+      <a href="#" class="btn-outline" style="text-decoration:none;padding:10px 20px;display:inline-block;margin-top:12px">Lire plus</a>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500" alt="Actualité" style="width:100%;height:200px;object-fit:cover;border-radius:12px;margin-bottom:16px">
+      <span class="badge badge-warning" style="margin-bottom:12px">15 Déc 2024</span>
+      <h3>Nouveau laboratoire de recherche</h3>
+      <p>Inauguration du nouveau laboratoire de data science et d'économétrie appliquée.</p>
+      <a href="#" class="btn-outline" style="text-decoration:none;padding:10px 20px;display:inline-block;margin-top:12px">Lire plus</a>
+    </article>
+  </div>
+</div>
+{% endblock %}

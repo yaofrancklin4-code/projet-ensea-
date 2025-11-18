@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ENSEA - École Nationale Supérieure de Statistique et d'Économie Appliquée{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'app/style.css' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="brand">
+        <img src="https://fr.pmadata.org/sites/default/files/styles/optimized/public/2019-07/CDI_ENSEA%20logo.jpg?itok=6jwROu-q" alt="ENSEA logo" style="height:50px;width:auto">
+        <div class="title">ENSEA</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <select id="langSelector" onchange="changeLanguage(this.value)" style="background:rgba(255,255,255,0.2);color:white;border:2px solid rgba(255,255,255,0.3);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600">
+          <option value="fr">FR 🇫🇷</option>
+          <option value="en">EN 🇬🇧</option>
+        </select>
+        <button class="mobile-menu-btn" onclick="toggleMenu()" style="display:none;background:none;border:none;color:white;font-size:1.8rem;cursor:pointer;padding:8px">☰</button>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="{% url 'home' %}" data-translate="Accueil">Accueil</a>
+        <a href="{% url 'about' %}" data-translate="À propos">À propos</a>
+        <a href="{% url 'programmes' %}" data-translate="Programmes">Programmes</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-dropdown-toggle" data-translate="Admissions">Admissions ▾</a>
+          <div class="nav-dropdown-menu">
+            <a href="/admissions/" data-translate="Processus">Processus</a>
+            <a href="/bourses/" data-translate="Bourses">Bourses</a>
+            <a href="{% url 'registration' %}" data-translate="S'inscrire">S'inscrire</a>
+          </div>
+        </div>
+        <a href="/recherche-avancee/" data-translate="Recherche">Recherche</a>
+        <a href="/international/" data-translate="International">International</a>
+        <a href="/alumni/" data-translate="Alumni">Alumni</a>
+        <a href="{% url 'contact' %}" data-translate="Contact">Contact</a>
+        {% if request.session.student_id %}
+          <a href="{% url 'student_dashboard' %}" data-translate="Mon Espace">Mon Espace</a>
+          <a href="{% url 'logout' %}" style="color:#ef4444" data-translate="Déconnexion">Déconnexion</a>
+        {% else %}
+          <a href="{% url 'login' %}" data-translate="Connexion">Connexion</a>
+          <a href="{% url 'registration' %}" class="btn" data-translate="S'inscrire">S'inscrire</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>ENSEA</h3>
+        <p>École Nationale Supérieure de Statistique et d'Économie Appliquée</p>
+        <p>Excellence en ingénierie depuis 1965</p>
+      </div>
+      <div class="footer-section">
+        <h3>Liens rapides</h3>
+        <a href="{% url 'about' %}">À propos</a>
+        <a href="{% url 'programmes' %}">Programmes</a>
+        <a href="{% url 'faq' %}">FAQ</a>
+        <a href="{% url 'registration' %}">Inscription</a>
+        <a href="{% url 'search_registration' %}">Recherche dossier</a>
+        <a href="{% url 'statistics' %}">Statistiques</a>
+      </div>
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p>Abidjan, Côte d'Ivoire</p>
+        <p>+225 05 01 70 78 87</p>
+        <p>contact@ensea.ci</p>
+      </div>
+      <div class="footer-section">
+        <h3>Suivez-nous</h3>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 ENSEA. Tous droits réservés.</p>
+    </div>
+  </footer>
+  <div class="nav-overlay" id="navOverlay" onclick="toggleMenu()"></div>
+  <script src="{% static 'app/translations.js' %}"></script>
+  <script src="{% static 'app/app.js' %}"></script>
+  <script>
+    function toggleMenu() {
+      const navLinks = document.getElementById('navLinks');
+      const navOverlay = document.getElementById('navOverlay');
+      navLinks.classList.toggle('active');
+      navOverlay.classList.toggle('active');
+      document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+    }
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        if(window.innerWidth <= 1024) {
+          toggleMenu();
+        }
+      });
+    });
+    
+    function changeLanguage(lang) {
+      if(typeof translatePage === 'function') {
+        translatePage(lang);
+        if(typeof showToast === 'function') {
+          showToast(lang === 'fr' ? 'Langue changée en Français' : 'Language changed to English', 'success');
+        }
+      }
+    }
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,90 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Infrastructures - ENSEA{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <div>
+    <h1>Infrastructures de l'ENSEA</h1>
+    <p>Des équipements modernes au service de l'excellence académique</p>
+  </div>
+</div>
+
+<div class="container">
+  <h2 class="section-title">Laboratoires Spécialisés</h2>
+  <div class="card-grid" style="margin-bottom:56px">
+    <div class="card">
+      <div class="icon">🔬</div>
+      <h3>Laboratoire d'Électronique</h3>
+      <p>Équipements de mesure haute précision, oscilloscopes numériques, générateurs de signaux.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💻</div>
+      <h3>Laboratoire Informatique</h3>
+      <p>120 ordinateurs dernière génération, serveurs dédiés, environnements de développement complets.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📡</div>
+      <h3>Laboratoire Télécoms</h3>
+      <p>Équipements 5G, analyseurs de réseaux, simulateurs de propagation, systèmes de transmission optique.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h3>Laboratoire Robotique</h3>
+      <p>Robots industriels, drones, imprimantes 3D, capteurs IoT, cartes de développement.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Infrastructures Sportives</h2>
+  <div class="card-grid" style="margin-bottom:56px">
+    <div class="card">
+      <div class="icon">⚽</div>
+      <h3>Terrain de Football</h3>
+      <p>Terrain en gazon synthétique aux normes FIFA, éclairage nocturne LED, vestiaires modernes.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏀</div>
+      <h3>Gymnase Multisports</h3>
+      <p>2 terrains de basketball, volleyball, handball. Gradins de 500 places, parquet professionnel.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💪</div>
+      <h3>Salle de Musculation</h3>
+      <p>Équipements Technogym dernière génération, espace cardio, coaching disponible.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🏃</div>
+      <h3>Piste d'Athlétisme</h3>
+      <p>Piste de 400m homologuée, 8 couloirs, aires de saut et zones de lancer.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Résidences Universitaires</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:56px">
+    <div class="card">
+      <h3>🏠 Résidence Étudiants</h3>
+      <p>400 chambres individuelles meublées avec salle de bain privée, connexion internet haut débit.</p>
+      <p style="color:var(--primary);font-weight:600">25 000 FCFA/mois</p>
+    </div>
+    <div class="card">
+      <h3>🏢 Résidence Postgraduate</h3>
+      <p>100 studios de 25m² pour étudiants en Master et Doctorat, espaces de travail communs.</p>
+      <p style="color:var(--primary);font-weight:600">45 000 FCFA/mois</p>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:white;padding:48px;border-radius:16px;text-align:center">
+    <h2 style="margin-bottom:16px">Visitez Nos Infrastructures</h2>
+    <p style="margin-bottom:28px">Découvrez un environnement d'apprentissage exceptionnel</p>
+    <a href="{% url 'contact' %}" class="btn" style="background:white;color:var(--primary-dark)">Programmer une visite</a>
+  </div>
+</div>
+
+<style>
+@media(max-width:768px){
+  .container > div[style*="grid-template-columns:1fr 1fr"]{
+    grid-template-columns:1fr !important;
+  }
+}
+</style>
+{% endblock %}

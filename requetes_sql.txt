@@ -1,0 +1,42 @@
+========================================
+  REQUÊTES SQL UTILES - ENSEA
+========================================
+
+1. LISTER TOUTES LES TABLES
+   SELECT name FROM sqlite_master WHERE type='table';
+
+2. VOIR LA STRUCTURE D'UNE TABLE
+   PRAGMA table_info(app_registration);
+
+3. VOIR TOUTES LES INSCRIPTIONS
+   SELECT * FROM app_registration;
+
+4. COMPTER LES INSCRIPTIONS
+   SELECT COUNT(*) FROM app_registration;
+
+5. INSCRIPTIONS PAR STATUT
+   SELECT status, COUNT(*) FROM app_registration GROUP BY status;
+
+6. DERNIÈRES INSCRIPTIONS
+   SELECT id, first_name, last_name, email, created_at 
+   FROM app_registration 
+   ORDER BY created_at DESC 
+   LIMIT 5;
+
+7. RECHERCHER PAR EMAIL
+   SELECT * FROM app_registration WHERE email LIKE '%@gmail.com%';
+
+8. INSCRIPTIONS PAR CONCOURS
+   SELECT concours, COUNT(*) FROM app_registration GROUP BY concours;
+
+9. MODIFIER UN STATUT
+   UPDATE app_registration SET status='VALIDATED' WHERE id=1;
+
+10. SUPPRIMER UNE INSCRIPTION
+    DELETE FROM app_registration WHERE id=1;
+
+========================================
+UTILISATION:
+  .\env\Scripts\python.exe manage.py pydbshell
+  Puis copiez-collez les requêtes ci-dessus
+========================================

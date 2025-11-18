@@ -1,0 +1,99 @@
+﻿{% extends 'app/base.html' %}
+{% block title %}Contact - ENSEA{% endblock %}
+{% block content %}
+
+<div class="container">
+  <h1 class="section-title">Contactez-nous</h1>
+  <p style="text-align:center;color:var(--muted);font-size:1.1rem;margin-bottom:40px">
+    Une question ? Besoin d'informations ? Notre équipe est à votre écoute.
+  </p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1000px;margin:0 auto">
+    <div>
+      {% if success %}
+      <div class="alert alert-success" style="margin-bottom:24px">
+        <strong> Message envoyé !</strong><br>
+        Votre message a été envoyé avec succès. Nous vous répondrons dans les plus brefs délais.
+      </div>
+      {% endif %}
+
+      <div class="registration-form-container" style="padding:32px">
+        <h2 style="color:var(--primary-dark);margin-bottom:24px;font-size:1.5rem"> Envoyez-nous un message</h2>
+        <form method="post" data-autosave="contact_form">
+          {% csrf_token %}
+          <div class="form-row">
+            <div class="form-group">
+              <label for="{{ form.name.id_for_label }}">Nom complet</label>
+              {{ form.name }}
+            </div>
+            <div class="form-group">
+              <label for="{{ form.email.id_for_label }}">Email</label>
+              {{ form.email }}
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="{{ form.subject.id_for_label }}">Sujet</label>
+            {{ form.subject }}
+          </div>
+          <div class="form-group">
+            <label for="{{ form.message.id_for_label }}">Message</label>
+            {{ form.message }}
+          </div>
+          <button class="btn registration-submit-btn" type="submit" style="width:100%" onclick="showToast('Message envoyé avec succès!', 'success')">Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+
+    <div>
+      <div style="background:linear-gradient(135deg,var(--primary),var(--primary-light));color:white;padding:32px;border-radius:12px;margin-bottom:24px">
+        <h3 style="margin-bottom:20px">Informations de contact</h3>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div>
+            <strong>Email</strong><br>
+            <span style="opacity:0.9">contact@ensea.ci</span><br>
+            <span style="opacity:0.9">admissions@ensea.ci</span>
+          </div>
+          <div>
+            <strong>Téléphone</strong><br>
+            <span style="opacity:0.9">+225 22 44 44 70</span><br>
+            <span style="opacity:0.9">+225 07 07 91 91 91</span>
+          </div>
+          <div>
+            <strong>Adresse</strong><br>
+            <span style="opacity:0.9">08 BP 3 Abidjan 08, Côte d'Ivoire</span><br>
+            <span style="opacity:0.9">Cocody-Riviéra Palmeraie</span>
+          </div>
+          <div>
+            <strong>Horaires</strong><br>
+            <span style="opacity:0.9">Lundi - Vendredi: 8h - 17h</span><br>
+            <span style="opacity:0.9">Samedi: 8h - 12h</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:white;padding:24px;border-radius:12px;box-shadow:0 4px 20px rgba(30,58,138,0.08)">
+        <h3 style="color:var(--primary);margin-bottom:16px">Suivez-nous</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <a href="https://facebook.com/ensea.ci" target="_blank" style="color:var(--primary);text-decoration:none;padding:10px;border-radius:8px;transition:background 0.2s">👥 Facebook</a>
+          <a href="https://twitter.com/ensea_ci" target="_blank" style="color:var(--primary);text-decoration:none;padding:10px;border-radius:8px;transition:background 0.2s">🐦 Twitter</a>
+          <a href="https://linkedin.com/school/ensea-ci" target="_blank" style="color:var(--primary);text-decoration:none;padding:10px;border-radius:8px;transition:background 0.2s">💼 LinkedIn</a>
+          <a href="https://instagram.com/ensea_officiel" target="_blank" style="color:var(--primary);text-decoration:none;padding:10px;border-radius:8px;transition:background 0.2s">📷 Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+a[href="#"]:hover {
+  background: #f8fafc;
+}
+@media(max-width:768px){
+  .container > div[style*="grid-template-columns"]{
+    grid-template-columns:1fr !important;
+  }
+}
+</style>
+{% endblock %}
+
+

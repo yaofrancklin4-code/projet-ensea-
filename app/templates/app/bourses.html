@@ -1,0 +1,335 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Bourses et Aides - ENSEA{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <div>
+    <h1>Bourses et Aides Financières</h1>
+    <p>Facilitez votre parcours académique avec nos programmes de soutien</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="scholarships-overview">
+    <div class="overview-card">
+      <div class="overview-icon">💰</div>
+      <h3>85%</h3>
+      <p>des étudiants bénéficient d'une aide</p>
+    </div>
+    <div class="overview-card">
+      <div class="overview-icon">🎓</div>
+      <h3>150</h3>
+      <p>bourses d'excellence par an</p>
+    </div>
+    <div class="overview-card">
+      <div class="overview-icon">🌍</div>
+      <h3>50</h3>
+      <p>bourses internationales</p>
+    </div>
+  </div>
+
+  <div class="scholarships-grid">
+    <div class="scholarship-card featured">
+      <div class="scholarship-badge">⭐ Excellence</div>
+      <h3>Bourse d'Excellence Académique</h3>
+      <div class="scholarship-amount">500,000 FCFA/an</div>
+      <div class="scholarship-details">
+        <p><strong>Critères :</strong></p>
+        <ul>
+          <li>Moyenne ≥ 16/20 au baccalauréat</li>
+          <li>Mention Très Bien</li>
+          <li>Dossier de candidature exceptionnel</li>
+        </ul>
+        <p><strong>Avantages :</strong></p>
+        <ul>
+          <li>Frais de scolarité couverts</li>
+          <li>Allocation mensuelle</li>
+          <li>Accès prioritaire aux programmes d'échange</li>
+        </ul>
+      </div>
+      <a href="#" class="btn-apply">Postuler</a>
+    </div>
+
+    <div class="scholarship-card">
+      <div class="scholarship-badge social">🤝 Social</div>
+      <h3>Aide Sociale</h3>
+      <div class="scholarship-amount">200,000 FCFA/an</div>
+      <div class="scholarship-details">
+        <p><strong>Critères :</strong></p>
+        <ul>
+          <li>Situation financière difficile</li>
+          <li>Dossier social complet</li>
+          <li>Résultats académiques satisfaisants</li>
+        </ul>
+      </div>
+      <a href="#" class="btn-apply">Postuler</a>
+    </div>
+
+    <div class="scholarship-card">
+      <div class="scholarship-badge international">🌍 International</div>
+      <h3>Bourse de Mobilité</h3>
+      <div class="scholarship-amount">1,000,000 FCFA</div>
+      <div class="scholarship-details">
+        <p><strong>Critères :</strong></p>
+        <ul>
+          <li>Niveau Master ou Doctorat</li>
+          <li>Projet d'échange validé</li>
+          <li>Niveau de langue requis</li>
+        </ul>
+      </div>
+      <a href="#" class="btn-apply">Postuler</a>
+    </div>
+  </div>
+
+  <div class="application-process">
+    <h2 class="section-title">Processus de Candidature</h2>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Vérification d'éligibilité</h3>
+        <p>Consultez les critères de chaque bourse</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Constitution du dossier</h3>
+        <p>Rassemblez tous les documents requis</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Soumission en ligne</h3>
+        <p>Déposez votre candidature avant la date limite</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Évaluation</h3>
+        <p>Examen par la commission des bourses</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="documents-required">
+    <h2 class="section-title">Documents Requis</h2>
+    <div class="documents-grid">
+      <div class="document-item">
+        <div class="doc-icon">📄</div>
+        <h4>Dossier académique</h4>
+        <ul>
+          <li>Relevés de notes certifiés</li>
+          <li>Diplômes obtenus</li>
+          <li>Lettres de recommandation</li>
+        </ul>
+      </div>
+      <div class="document-item">
+        <div class="doc-icon">💼</div>
+        <h4>Dossier administratif</h4>
+        <ul>
+          <li>Pièce d'identité</li>
+          <li>Certificat de nationalité</li>
+          <li>Photo d'identité récente</li>
+        </ul>
+      </div>
+      <div class="document-item">
+        <div class="doc-icon">📊</div>
+        <h4>Dossier social</h4>
+        <ul>
+          <li>Justificatifs de revenus</li>
+          <li>Composition familiale</li>
+          <li>Attestation de domicile</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="calendar-section">
+    <h2 class="section-title">Calendrier des Bourses 2025</h2>
+    <div class="calendar-grid">
+      <div class="calendar-item">
+        <div class="calendar-date">
+          <span class="month">Jan</span>
+          <span class="day">15</span>
+        </div>
+        <div class="calendar-info">
+          <h4>Ouverture des candidatures</h4>
+          <p>Début de la période de soumission</p>
+        </div>
+      </div>
+      <div class="calendar-item">
+        <div class="calendar-date">
+          <span class="month">Mar</span>
+          <span class="day">31</span>
+        </div>
+        <div class="calendar-info">
+          <h4>Date limite</h4>
+          <p>Fin des candidatures</p>
+        </div>
+      </div>
+      <div class="calendar-item">
+        <div class="calendar-date">
+          <span class="month">Mai</span>
+          <span class="day">15</span>
+        </div>
+        <div class="calendar-info">
+          <h4>Résultats</h4>
+          <p>Publication des résultats</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.scholarships-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin-bottom: 60px;
+}
+.overview-card {
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.overview-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+.scholarships-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 32px;
+  margin-bottom: 60px;
+}
+.scholarship-card {
+  background: white;
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  position: relative;
+  transition: transform 0.3s;
+}
+.scholarship-card:hover {
+  transform: translateY(-8px);
+}
+.scholarship-card.featured {
+  border: 3px solid var(--accent);
+  background: linear-gradient(135deg, white, #fef3c7);
+}
+.scholarship-badge {
+  position: absolute;
+  top: -8px;
+  right: 16px;
+  background: var(--primary);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.scholarship-badge.social {
+  background: var(--success);
+}
+.scholarship-badge.international {
+  background: var(--accent);
+}
+.scholarship-amount {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 16px 0;
+}
+.scholarship-details ul {
+  margin: 12px 0;
+  padding-left: 20px;
+}
+.scholarship-details li {
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.btn-apply {
+  background: var(--primary);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 20px;
+  transition: all 0.3s;
+}
+.btn-apply:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 32px;
+  margin-top: 40px;
+}
+.step {
+  text-align: center;
+  position: relative;
+}
+.step-number {
+  width: 60px;
+  height: 60px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 auto 16px;
+}
+.documents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.document-item {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+.doc-icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.calendar-item {
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+.calendar-date {
+  text-align: center;
+  min-width: 60px;
+}
+.calendar-date .month {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.calendar-date .day {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+</style>
+{% endblock %}

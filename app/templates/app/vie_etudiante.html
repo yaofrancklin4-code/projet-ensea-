@@ -1,0 +1,223 @@
+﻿{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Vie Étudiante - ENSEA{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <div>
+    <h1>Vie Étudiante à l'ENSEA</h1>
+    <p>Une expérience universitaire riche et épanouissante au cœur d'Abidjan</p>
+  </div>
+</div>
+
+<div class="container">
+  <p style="font-size:1.15rem;line-height:1.9;color:var(--muted);margin-bottom:48px;text-align:center;max-width:800px;margin-left:auto;margin-right:auto">
+    À l'ENSEA, la vie étudiante ne se limite pas aux cours. Nous offrons un environnement dynamique où vous pourrez développer vos talents, créer des liens durables et vous épanouir personnellement.
+  </p>
+
+  <h2 class="section-title">Associations Étudiantes</h2>
+  <div class="card-grid" style="margin-bottom:56px">
+    <div class="card">
+      <div class="icon">�</div>
+      <h3>Club Culturel</h3>
+      <p><strong>150+ membres</strong></p>
+      <p>Organisation d'événements culturels, spectacles, concerts et expositions. Promotion de la diversité culturelle et des talents artistiques des étudiants.</p>
+      <div style="margin-top:16px">
+        <span class="badge badge-primary">Théâtre</span>
+        <span class="badge badge-primary">Danse</span>
+        <span class="badge badge-primary">Musique</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚽</div>
+      <h3>Bureau des Sports</h3>
+      <p><strong>300+ sportifs</strong></p>
+      <p>Coordination des activités sportives, organisation de tournois inter-écoles et participation aux compétitions universitaires nationales et régionales.</p>
+      <div style="margin-top:16px">
+        <span class="badge badge-success">Football</span>
+        <span class="badge badge-success">Basketball</span>
+        <span class="badge badge-success">Athlétisme</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon"></div>
+      <h3>Club Informatique</h3>
+      <p><strong>200+ développeurs</strong></p>
+      <p>Hackathons, ateliers de programmation, projets open source et participation à des compétitions de coding. Développement de solutions innovantes.</p>
+      <div style="margin-top:16px">
+        <span class="badge badge-primary">Hackathons</span>
+        <span class="badge badge-primary">Workshops</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon">�</div>
+      <h3>Club Robotique</h3>
+      <p><strong>80+ membres</strong></p>
+      <p>Conception et fabrication de robots, participation à des compétitions internationales de robotique et développement de projets IoT innovants.</p>
+      <div style="margin-top:16px">
+        <span class="badge badge-warning">Robotique</span>
+        <span class="badge badge-warning">IoT</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon">�</div>
+      <h3>Club Débat</h3>
+      <p><strong>60+ orateurs</strong></p>
+      <p>Développement des compétences oratoires, organisation de débats sur des sujets d'actualité et participation à des tournois de débat universitaire.</p>
+      <div style="margin-top:16px">
+        <span class="badge badge-primary">Éloquence</span>
+        <span class="badge badge-primary">Débats</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon">�</div>
+      <h3>Club Environnement</h3>
+      <p><strong>100+ éco-citoyens</strong></p>
+      <p>Sensibilisation aux enjeux environnementaux, projets de développement durable et initiatives écologiques sur le campus et dans la communauté.</p>
+      <div style="margin-top:16px">
+        <span class="badge badge-success">Écologie</span>
+        <span class="badge badge-success">Durable</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Infrastructures Sportives</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:56px">
+    <div style="background:white;padding:32px;border-radius:12px;border:2px solid var(--border)">
+      <h3 style="color:var(--text);margin-bottom:16px">⚽ Terrain de Football</h3>
+      <p style="color:var(--muted);line-height:1.8">Terrain en gazon synthétique aux normes FIFA, éclairage nocturne, vestiaires modernes. Disponible pour entraînements et matchs.</p>
+      <p style="margin-top:12px;color:var(--primary-dark);font-weight:600">Ouvert 7j/7 • 6h-22h</p>
+    </div>
+
+    <div style="background:white;padding:32px;border-radius:12px;border:2px solid var(--border)">
+      <h3 style="color:var(--text);margin-bottom:16px">� Terrain de Basketball</h3>
+      <p style="color:var(--muted);line-height:1.8">2 terrains couverts avec gradins, marquage professionnel, panneaux électroniques. Accueil de tournois inter-universitaires.</p>
+      <p style="margin-top:12px;color:var(--primary-dark);font-weight:600">Réservation en ligne</p>
+    </div>
+
+    <div style="background:white;padding:32px;border-radius:12px;border:2px solid var(--border)">
+      <h3 style="color:var(--text);margin-bottom:16px">� Salle de Musculation</h3>
+      <p style="color:var(--muted);line-height:1.8">Équipements modernes Technogym, espace cardio, zone de musculation, coaching personnalisé disponible sur demande.</p>
+      <p style="margin-top:12px;color:var(--primary-dark);font-weight:600">Abonnement étudiant: 5000 FCFA/mois</p>
+    </div>
+
+    <div style="background:white;padding:32px;border-radius:12px;border:2px solid var(--border)">
+      <h3 style="color:var(--text);margin-bottom:16px">� Piste d'Athlétisme</h3>
+      <p style="color:var(--muted);line-height:1.8">Piste de 400m homologuée, aires de saut en longueur et hauteur, zone de lancer. Entraînements encadrés.</p>
+      <p style="margin-top:12px;color:var(--primary-dark);font-weight:600">Accès libre pour étudiants</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Événements Annuels</h2>
+  <div style="background:linear-gradient(135deg,var(--primary-light),var(--accent));padding:48px;border-radius:16px;margin-bottom:56px">
+    <div style="display:grid;gap:24px">
+      <div style="background:white;padding:28px;border-radius:12px;display:flex;gap:20px;align-items:start">
+        <div style="font-size:3rem"></div>
+        <div style="flex:1">
+          <h3 style="color:var(--text);margin-bottom:8px">Journée d'Intégration</h3>
+          <p style="color:var(--muted);margin-bottom:8px">Septembre • Accueil des nouveaux étudiants avec activités de team building, visite du campus et présentation des clubs.</p>
+          <span class="badge badge-primary">Obligatoire</span>
+        </div>
+      </div>
+
+      <div style="background:white;padding:28px;border-radius:12px;display:flex;gap:20px;align-items:start">
+        <div style="font-size:3rem"></div>
+        <div style="flex:1">
+          <h3 style="color:var(--text);margin-bottom:8px">ENSEA Hackathon</h3>
+          <p style="color:var(--muted);margin-bottom:8px">Novembre • 48h de coding intensif, prix de 2 millions FCFA, participation d'entreprises partenaires.</p>
+          <span class="badge badge-warning">Prix: 2M FCFA</span>
+        </div>
+      </div>
+
+      <div style="background:white;padding:28px;border-radius:12px;display:flex;gap:20px;align-items:start">
+        <div style="font-size:3rem">�</div>
+        <div style="flex:1">
+          <h3 style="color:var(--text);margin-bottom:8px">Semaine Culturelle</h3>
+          <p style="color:var(--muted);margin-bottom:8px">Mars • Spectacles, concerts, expositions d'art, défilés de mode et gastronomie de différentes cultures.</p>
+          <span class="badge badge-success">Gratuit</span>
+        </div>
+      </div>
+
+      <div style="background:white;padding:28px;border-radius:12px;display:flex;gap:20px;align-items:start">
+        <div style="font-size:3rem">⚽</div>
+        <div style="flex:1">
+          <h3 style="color:var(--text);margin-bottom:8px">Tournoi Inter-Écoles</h3>
+          <p style="color:var(--muted);margin-bottom:8px">Avril • Compétitions sportives avec 15 écoles participantes, trophées et médailles pour les vainqueurs.</p>
+          <span class="badge badge-success">15 écoles</span>
+        </div>
+      </div>
+
+      <div style="background:white;padding:28px;border-radius:12px;display:flex;gap:20px;align-items:start">
+        <div style="font-size:3rem"></div>
+        <div style="flex:1">
+          <h3 style="color:var(--text);margin-bottom:8px">Gala de Fin d'Année</h3>
+          <p style="color:var(--muted);margin-bottom:8px">Juin • Soirée élégante avec dîner, remise de prix, spectacles et DJ. Célébration des réussites de l'année.</p>
+          <span class="badge badge-warning">Tenue de soirée</span>
+        </div>
+      </div>
+
+      <div style="background:white;padding:28px;border-radius:12px;display:flex;gap:20px;align-items:start">
+        <div style="font-size:3rem">�</div>
+        <div style="flex:1">
+          <h3 style="color:var(--text);margin-bottom:8px">Cérémonie de Remise des Diplômes</h3>
+          <p style="color:var(--muted);margin-bottom:8px">Juillet • Moment solennel de remise des diplômes en présence des familles, autorités et partenaires.</p>
+          <span class="badge badge-primary">Cérémonie officielle</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Services aux Étudiants</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:56px">
+    <div style="background:white;padding:32px;border-radius:12px;border-left:4px solid var(--primary-dark)">
+      <h3 style="color:var(--text);margin-bottom:16px">� Service Médical</h3>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:12px">Infirmerie sur le campus avec médecin et infirmiers disponibles. Consultations gratuites, premiers soins, orientation vers hôpitaux partenaires.</p>
+      <p style="color:var(--primary-dark);font-weight:600">Lun-Ven: 8h-18h • Urgences: 24/7</p>
+    </div>
+
+    <div style="background:white;padding:32px;border-radius:12px;border-left:4px solid var(--primary-dark)">
+      <h3 style="color:var(--text);margin-bottom:16px">� Restauration</h3>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:12px">2 restaurants universitaires, cafétéria, snack-bar. Menus variés et équilibrés, options végétariennes disponibles. Tarifs préférentiels étudiants.</p>
+      <p style="color:var(--primary-dark);font-weight:600">Repas complet: 1500 FCFA</p>
+    </div>
+
+    <div style="background:white;padding:32px;border-radius:12px;border-left:4px solid var(--primary-dark)">
+      <h3 style="color:var(--text);margin-bottom:16px">� Soutien Psychologique</h3>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:12px">Psychologue disponible pour accompagnement personnel, gestion du stress, orientation académique. Consultations confidentielles sur rendez-vous.</p>
+      <p style="color:var(--primary-dark);font-weight:600">Gratuit • Confidentiel</p>
+    </div>
+
+    <div style="background:white;padding:32px;border-radius:12px;border-left:4px solid var(--primary-dark)">
+      <h3 style="color:var(--text);margin-bottom:16px"> Bureau des Stages</h3>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:12px">Aide à la recherche de stages, ateliers CV et entretiens, job dating avec entreprises partenaires. Suivi personnalisé de votre projet professionnel.</p>
+      <p style="color:var(--primary-dark);font-weight:600">Accompagnement personnalisé</p>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:white;padding:48px;border-radius:16px;text-align:center">
+    <h2 style="margin-bottom:16px;font-size:2rem">Vivez l'Expérience ENSEA</h2>
+    <p style="font-size:1.15rem;margin-bottom:28px;opacity:0.95">
+      Rejoignez une communauté dynamique de futurs ingénieurs passionnés
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="{% url 'registration' %}" class="btn" style="background:white;color:var(--primary-dark)">S'inscrire maintenant</a>
+      <a href="{% url 'contact' %}" class="btn-outline" style="border-color:white;color:white">Visiter le campus</a>
+    </div>
+  </div>
+</div>
+
+<style>
+@media(max-width:768px){
+  .container > div[style*="grid-template-columns: repeat(2"]{
+    grid-template-columns:1fr !important;
+  }
+}
+</style>
+{% endblock %}
+
+

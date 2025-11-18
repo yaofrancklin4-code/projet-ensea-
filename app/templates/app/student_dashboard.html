@@ -1,0 +1,113 @@
+﻿{% extends 'app/base.html' %}
+{% block title %}Mon Espace - ENSEA{% endblock %}
+{% block content %}
+
+<div class="container">
+  <div style="max-width:1000px;margin:0 auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px">
+      <div>
+        <h1 class="section-title" style="text-align:left;margin-bottom:8px">Bienvenue, {{ registration.first_name }} !</h1>
+        <p style="color:var(--muted);font-size:1.1rem">Votre espace candidat personnel</p>
+      </div>
+      <a href="{% url 'logout' %}" class="btn-outline" style="text-decoration:none;padding:12px 24px">
+         Déconnexion
+      </a>
+    </div>
+
+    <div class="stats" style="margin-bottom:40px">
+      <div class="stat-card">
+        <h2>{{ registration.get_registration_number }}</h2>
+        <p>N° de dossier</p>
+      </div>
+      <div class="stat-card">
+        <h2>{{ registration.get_status_display }}</h2>
+        <p>Statut</p>
+      </div>
+      <div class="stat-card">
+        <h2>{% if registration.is_complete %}{% else %}{% endif %}</h2>
+        <p>Dossier complet</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:32px">
+      <div>
+        <div class="card" style="margin-bottom:24px">
+          <h3 style="color:var(--primary-dark);margin-bottom:20px">� Informations personnelles</h3>
+          <div style="display:grid;gap:16px">
+            <div style="padding:12px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between">
+              <strong style="color:var(--muted)">Nom complet:</strong>
+              <span>{{ registration.get_full_name }}</span>
+            </div>
+            <div style="padding:12px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between">
+              <strong style="color:var(--muted)">Email:</strong>
+              <span>{{ registration.email }}</span>
+            </div>
+            <div style="padding:12px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between">
+              <strong style="color:var(--muted)">Téléphone:</strong>
+              <span>{{ registration.phone|default:"Non renseigné" }}</span>
+            </div>
+            <div style="padding:12px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between">
+              <strong style="color:var(--muted)">Date de naissance:</strong>
+              <span>{{ registration.date_of_birth|date:"d/m/Y"|default:"Non renseignée" }}</span>
+            </div>
+            <div style="padding:12px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between">
+              <strong style="color:var(--muted)">Concours:</strong>
+              <span>{{ registration.concours }}</span>
+            </div>
+            <div style="padding:12px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between">
+              <strong style="color:var(--muted)">Date d'inscription:</strong>
+              <span>{{ registration.created_at|date:"d/m/Y à H:i" }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="color:var(--primary-dark);margin-bottom:20px"> Documents</h3>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <a href="{% url 'registration_pdf' registration.pk %}" class="btn" style="text-decoration:none;padding:14px 24px;text-align:center">
+               Télécharger ma fiche d'inscription
+            </a>
+            {% if registration.photo %}
+            <div style="padding:16px;background:#f8fafc;border-radius:8px;text-align:center">
+              <p style="color:var(--muted);margin-bottom:12px"><strong>Photo d'identité</strong></p>
+              <img src="{{ registration.photo.url }}" alt="Photo" style="max-width:150px;border-radius:8px;border:2px solid var(--primary)">
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:24px">
+          <h3 style="color:var(--primary-dark);margin-bottom:16px"> À faire</h3>
+          <ul style="list-style:none;padding:0">
+            <li style="padding:12px;background:{% if registration.photo %}#d1fae5{% else %}#fed7aa{% endif %};border-radius:8px;margin-bottom:8px">
+              {% if registration.photo %}{% else %}{% endif %} Photo d'identité
+            </li>
+            <li style="padding:12px;background:{% if registration.phone %}#d1fae5{% else %}#fed7aa{% endif %};border-radius:8px;margin-bottom:8px">
+              {% if registration.phone %}{% else %}{% endif %} Téléphone
+            </li>
+            <li style="padding:12px;background:{% if registration.date_of_birth %}#d1fae5{% else %}#fed7aa{% endif %};border-radius:8px;margin-bottom:8px">
+              {% if registration.date_of_birth %}{% else %}{% endif %} Date de naissance
+            </li>
+            <li style="padding:12px;background:#fed7aa;border-radius:8px">
+               Paiement frais
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="color:var(--primary-dark);margin-bottom:16px"> Dates importantes</h3>
+          <div style="font-size:0.9rem;line-height:1.8;color:var(--muted)">
+            <p><strong>30 Juin 2025</strong><br>Date limite dépôt</p>
+            <p><strong>15-17 Juillet 2025</strong><br>Épreuves écrites</p>
+            <p><strong>20 Août 2025</strong><br>Résultats définitifs</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

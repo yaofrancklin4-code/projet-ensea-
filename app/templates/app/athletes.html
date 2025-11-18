@@ -1,0 +1,113 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Sportifs - ENSEA{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <div>
+    <h1>Sportifs de l'ENSEA</h1>
+    <p>Découvrez les talents sportifs de notre institution qui excellent sur le terrain et dans les études.</p>
+  </div>
+</div>
+
+<div class="container">
+  <h2 class="section-title">Nos Champions</h2>
+  
+  <div class="card-grid" style="margin-bottom:56px">
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:2rem">⚽</div>
+        <h3>Kouadio Serge</h3>
+        <p style="color:var(--muted)">Capitaine équipe de football</p>
+      </div>
+      <p><strong>Sport:</strong> Football</p>
+      <p><strong>Palmarès:</strong> Champion universitaire 2023, Meilleur buteur</p>
+      <p><strong>Formation:</strong> 3ème année Génie Électrique</p>
+    </div>
+
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--success),var(--primary));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:2rem">🏀</div>
+        <h3>Aya Fatou</h3>
+        <p style="color:var(--muted)">Équipe féminine de basketball</p>
+      </div>
+      <p><strong>Sport:</strong> Basketball</p>
+      <p><strong>Palmarès:</strong> Médaille d'or Jeux Universitaires 2024</p>
+      <p><strong>Formation:</strong> Master 1 Télécommunications</p>
+    </div>
+
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--primary));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:2rem">🏃</div>
+        <h3>Traoré Mamadou</h3>
+        <p style="color:var(--muted)">Athlétisme - Sprint</p>
+      </div>
+      <p><strong>Sport:</strong> Athlétisme (100m, 200m)</p>
+      <p><strong>Palmarès:</strong> Record ENSEA 100m (10.8s)</p>
+      <p><strong>Formation:</strong> 2ème année Informatique</p>
+    </div>
+
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--warning),var(--success));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:2rem">🏐</div>
+        <h3>Kone Mariam</h3>
+        <p style="color:var(--muted)">Capitaine équipe de volleyball</p>
+      </div>
+      <p><strong>Sport:</strong> Volleyball</p>
+      <p><strong>Palmarès:</strong> Vice-championne nationale universitaire</p>
+      <p><strong>Formation:</strong> 1ère année Cycle Ingénieur</p>
+    </div>
+
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary-dark),var(--accent));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:2rem">🥋</div>
+        <h3>Ouattara Issouf</h3>
+        <p style="color:var(--muted)">Arts martiaux - Taekwondo</p>
+      </div>
+      <p><strong>Sport:</strong> Taekwondo</p>
+      <p><strong>Palmarès:</strong> Ceinture noire 2ème dan, Champion national</p>
+      <p><strong>Formation:</strong> Master 2 Recherche</p>
+    </div>
+
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--success),var(--warning));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:2rem">🏓</div>
+        <h3>Diabaté Aminata</h3>
+        <p style="color:var(--muted)">Tennis de table</p>
+      </div>
+      <p><strong>Sport:</strong> Tennis de table</p>
+      <p><strong>Palmarès:</strong> Championne inter-écoles 2023-2024</p>
+      <p><strong>Formation:</strong> 3ème année Génie Informatique</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Statistiques Sportives</h2>
+  <div class="stats" style="margin-bottom:56px">
+    <div class="stat-card">
+      <h2>15</h2>
+      <p>Disciplines sportives</p>
+    </div>
+    <div class="stat-card">
+      <h2>400+</h2>
+      <p>Étudiants sportifs</p>
+    </div>
+    <div class="stat-card">
+      <h2>25</h2>
+      <p>Médailles en 2024</p>
+    </div>
+    <div class="stat-card">
+      <h2>8</h2>
+      <p>Équipes universitaires</p>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,var(--primary-light),var(--accent));padding:48px;border-radius:16px;text-align:center">
+    <h2 style="color:var(--text);margin-bottom:16px">Rejoignez Nos Équipes</h2>
+    <p style="color:var(--muted);margin-bottom:28px">Conciliez excellence académique et performance sportive</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="{% url 'vie_etudiante' %}" class="btn">Découvrir les sports</a>
+      <a href="{% url 'contact' %}" class="btn-outline">Nous contacter</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

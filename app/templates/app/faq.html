@@ -1,0 +1,95 @@
+﻿{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}FAQ - ENSEA{% endblock %}
+{% block content %}
+
+<div class="container">
+  <h1 class="section-title">Questions Fréquentes</h1>
+  <p style="text-align:center;color:var(--muted);font-size:1.1rem;margin-bottom:40px">
+    Trouvez les réponses aux questions les plus courantes sur l'inscription et la formation à l'ENSEA.
+  </p>
+
+  <div style="max-width:900px;margin:0 auto">
+    <div class="faq-item" style="margin-bottom:24px;padding:24px;background:white;border-radius:12px;border-left:4px solid var(--primary)">
+      <h3 style="color:var(--primary);margin-bottom:12px"> Comment s'inscrire au concours ?</h3>
+      <p style="color:var(--muted)">
+        L'inscription se fait en ligne via notre plateforme. Remplissez le formulaire d'inscription, téléchargez les documents requis (photo d'identité, copie du baccalauréat) et validez votre candidature. Vous recevrez un email de confirmation avec votre numéro de candidat.
+      </p>
+    </div>
+
+    <div class="faq-item" style="margin-bottom:24px;padding:24px;background:white;border-radius:12px;border-left:4px solid var(--accent)">
+      <h3 style="color:var(--accent);margin-bottom:12px">� Quels sont les frais d'inscription ?</h3>
+      <p style="color:var(--muted)">
+        Les frais de dossier pour le concours s'élèvent à 15 000 FCFA. Ce montant est non remboursable et doit être payé lors de la validation de votre inscription en ligne. Les frais de scolarité seront communiqués aux candidats admis.
+      </p>
+    </div>
+
+    <div class="faq-item" style="margin-bottom:24px;padding:24px;background:white;border-radius:12px;border-left:4px solid var(--success)">
+      <h3 style="color:var(--success);margin-bottom:12px"> Quand ont lieu les épreuves du concours ?</h3>
+      <p style="color:var(--muted)">
+        Le concours écrit se déroule généralement en juillet. Les épreuves orales pour les candidats admissibles ont lieu en août. Les dates exactes sont communiquées par email et affichées sur notre site web après la clôture des inscriptions.
+      </p>
+    </div>
+
+    <div class="faq-item" style="margin-bottom:24px;padding:24px;background:white;border-radius:12px;border-left:4px solid var(--primary)">
+      <h3 style="color:var(--primary);margin-bottom:12px"> Quelles matières sont au programme du concours ?</h3>
+      <p style="color:var(--muted)">
+        Le concours comprend des épreuves en Mathématiques, Physique, Sciences de l'Ingénieur et Culture générale. Pour le cycle ingénieur, le niveau requis correspond au programme de Terminale C, D ou E. Des annales sont disponibles sur demande.
+      </p>
+    </div>
+
+    <div class="faq-item" style="margin-bottom:24px;padding:24px;background:white;border-radius:12px;border-left:4px solid var(--accent)">
+      <h3 style="color:var(--accent);margin-bottom:12px"> Quels diplômes sont délivrés ?</h3>
+      <p style="color:var(--muted)">
+        L'ENSEA délivre des diplômes d'Ingénieur reconnus par la CAMES (Conseil Africain et Malgache pour l'Enseignement Supérieur) et équivalents au niveau Master (Bac+5). Nous proposons également des Masters de recherche (Bac+7) et des formations continues certifiantes.
+      </p>
+    </div>
+
+    <div class="faq-item" style="margin-bottom:24px;padding:24px;background:white;border-radius:12px;border-left:4px solid var(--success)">
+      <h3 style="color:var(--success);margin-bottom:12px"> L'école dispose-t-elle de résidences universitaires ?</h3>
+      <p style="color:var(--muted)">
+        Oui, l'ENSEA dispose de résidences universitaires sur le campus pour héberger les étudiants. Les chambres sont attribuées selon les places disponibles et les critères sociaux. Des logements privés sont également disponibles à proximité du campus.
+      </p>
+    </div>
+
+    <div class="faq-item" style="margin-bottom:24px;padding:24px;background:white;border-radius:12px;border-left:4px solid var(--primary)">
+      <h3 style="color:var(--primary);margin-bottom:12px"> Quelles sont les débouchés après la formation ?</h3>
+      <p style="color:var(--muted)">
+        Nos diplômés travaillent dans les télécommunications, l'informatique, l'électronique industrielle, l'énergie, le conseil et la recherche. Le taux d'insertion professionnelle est de 95% dans les 6 mois suivant l'obtention du diplôme. Nos partenaires incluent Orange, MTN, Bolloré, et de nombreuses startups tech.
+      </p>
+    </div>
+
+    <div class="faq-item" style="margin-bottom:24px;padding:24px;background:white;border-radius:12px;border-left:4px solid var(--accent)">
+      <h3 style="color:var(--accent);margin-bottom:12px"> Y a-t-il des programmes d'échanges internationaux ?</h3>
+      <p style="color:var(--muted)">
+        Oui, l'ENSEA a des partenariats avec des universités en France, au Canada, en Belgique et dans d'autres pays africains. Les étudiants peuvent effectuer un semestre ou une année d'études à l'étranger, ainsi que des stages internationaux.
+      </p>
+    </div>
+
+    <div class="faq-item" style="margin-bottom:24px;padding:24px;background:white;border-radius:12px;border-left:4px solid var(--success)">
+      <h3 style="color:var(--success);margin-bottom:12px"> Comment contacter le service des admissions ?</h3>
+      <p style="color:var(--muted)">
+        Vous pouvez nous contacter par email à <strong>admissions@ensea.ci</strong> ou par téléphone au <strong>+225 XX XX XX XX XX</strong>. Notre service des admissions est ouvert du lundi au vendredi de 8h à 17h. Vous pouvez également utiliser notre <a href="{% url 'contact' %}" style="color:var(--primary)">formulaire de contact</a>.
+      </p>
+    </div>
+  </div>
+
+  <div style="margin-top:48px;padding:32px;background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%);border-radius:16px;text-align:center">
+    <h2 style="color:#92400e;margin-bottom:12px">Vous avez d'autres questions ?</h2>
+    <p style="color:#78350f;font-size:1.1rem;margin-bottom:20px">Notre équipe est là pour vous aider !</p>
+    <a href="{% url 'contact' %}" class="btn">Nous contacter</a>
+  </div>
+</div>
+
+<style>
+.faq-item {
+  transition: all 0.3s ease;
+}
+.faq-item:hover {
+  transform: translateX(8px);
+  box-shadow: 0 8px 24px rgba(30,58,138,0.1);
+}
+</style>
+{% endblock %}
+
+

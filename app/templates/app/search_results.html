@@ -1,0 +1,53 @@
+﻿{% extends 'app/base.html' %}
+{% block title %}Recherche de dossier - ENSEA{% endblock %}
+{% block content %}
+
+<div class="container">
+  <div style="max-width:800px;margin:0 auto">
+    <div class="registration-header">
+      <h1> Recherche de dossier</h1>
+      <p>Consultez l'état de votre dossier d'inscription</p>
+    </div>
+
+    <div class="registration-form-container">
+      <form method="get" action="{% url 'search_registration' %}">
+        <div class="form-group">
+          <label for="email">Email d'inscription</label>
+          <input type="email" name="email" id="email" required placeholder="votre.email@exemple.com">
+        </div>
+        <button class="btn registration-submit-btn" type="submit">Rechercher mon dossier</button>
+      </form>
+
+      {% if searched %}
+        {% if registration %}
+          <div style="margin-top:32px;padding:24px;background:linear-gradient(135deg,#d1fae5,#a7f3d0);border-radius:12px;border-left:5px solid var(--success)">
+            <h3 style="color:#065f46;margin-bottom:16px"> Dossier trouvé</h3>
+            <div style="display:grid;gap:12px">
+              <div><strong>Nom:</strong> {{ registration.get_full_name }}</div>
+              <div><strong>N° Dossier:</strong> {{ registration.get_registration_number }}</div>
+              <div><strong>Concours:</strong> {{ registration.concours }}</div>
+              <div><strong>Statut:</strong> 
+                <span class="badge {% if registration.status == 'VALIDATED' %}badge-success{% elif registration.status == 'REJECTED' %}badge-warning{% else %}badge-primary{% endif %}">
+                  {{ registration.get_status_display }}
+                </span>
+              </div>
+              <div><strong>Date:</strong> {{ registration.created_at|date:"d/m/Y à H:i" }}</div>
+              <div><strong>Dossier complet:</strong> {% if registration.is_complete %} Oui{% else %} Non{% endif %}</div>
+            </div>
+            <div style="margin-top:20px">
+              <a href="{% url 'registration_pdf' registration.pk %}" class="btn" style="text-decoration:none;padding:12px 24px">Télécharger la fiche PDF</a>
+            </div>
+          </div>
+        {% else %}
+          <div class="alert" style="margin-top:32px;background:#fca5a5;color:#7f1d1d;border-left:5px solid #dc2626">
+            <strong> Aucun dossier trouvé</strong><br>
+            Aucune inscription n'a été trouvée avec cet email. Vérifiez l'adresse ou <a href="{% url 'registration' %}" style="color:#7f1d1d;text-decoration:underline">créez une nouvelle inscription</a>.
+          </div>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

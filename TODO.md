@@ -1,0 +1,24 @@
+# TODO List for Django ESATIC Website Project
+
+- [x] Add 'app' to INSTALLED_APPS in projet/settings.py
+- [x] Create Athlete model in app/models.py
+- [x] Register Athlete model in app/admin.py
+- [x] Create list view in app/views.py
+- [x] Create app/urls.py for app routes
+- [x] Include app URLs in projet/urls.py
+- [x] Create template app/templates/app/athlete_list.html
+- [x] Run migrations
+- [x] Test by running the server
+- [x] Add description of ESATIC and its infrastructures to the template
+- [x] Test the updated page by running the server
+- [x] Add new views in app/views.py for home, about, infrastructures, contact
+- [x] Update app/urls.py with new routes
+- [x] Create base.html template for common layout
+- [x] Create home.html template
+- [x] Create about.html template
+- [x] Create infrastructures.html template
+- [x] Create contact.html template
+- [x] Rename athlete_list.html to athletes.html and add navigation
+- [x] Improve CSS for professional design
+- [x] Test all new pages by running the server
+- [x] Fix template syntax errors and test final site

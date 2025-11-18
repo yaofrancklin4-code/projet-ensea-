@@ -1,0 +1,123 @@
+﻿{% extends 'app/base.html' %}
+{% block title %}Inscription - ENSEA{% endblock %}
+{% block content %}
+
+<div class="container">
+  <div style="max-width:900px;margin:0 auto">
+    <div class="registration-header">
+      <h1> Formulaire d'inscription ENSEA</h1>
+      <p>Remplissez soigneusement tous les champs. Vous recevrez votre fiche d'inscription par email.</p>
+    </div>
+
+    <div class="registration-form-container">
+      {% if form.errors %}
+      <div class="alert" style="background:#fca5a5;color:#7f1d1d;border-left:4px solid #dc2626;margin-bottom:24px">
+        <strong> Erreurs dans le formulaire :</strong>
+        <ul style="margin-top:8px;padding-left:20px">
+          {% for field in form %}
+            {% for error in field.errors %}
+              <li>{{ field.label }}: {{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+          {% for error in form.non_field_errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      
+      <form method="post" enctype="multipart/form-data" data-autosave="registration_form" data-confirm="Êtes-vous sûr de vouloir soumettre votre inscription ? Vérifiez que toutes les informations sont correctes.">
+        {% csrf_token %}
+        
+        <h3><span class="form-section-icon"></span> Informations personnelles</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="{{ form.first_name.id_for_label }}">Prénom *</label>
+            {{ form.first_name }}
+          </div>
+          <div class="form-group">
+            <label for="{{ form.last_name.id_for_label }}">Nom *</label>
+            {{ form.last_name }}
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="{{ form.date_of_birth.id_for_label }}">Date de naissance *</label>
+            {{ form.date_of_birth }}
+          </div>
+          <div class="form-group">
+            <label for="{{ form.phone.id_for_label }}">Téléphone</label>
+            {{ form.phone }}
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="{{ form.email.id_for_label }}">Email *</label>
+          {{ form.email }}
+        </div>
+
+        <div class="form-group">
+          <label for="{{ form.address.id_for_label }}">Adresse</label>
+          {{ form.address }}
+        </div>
+
+        <h3 style="margin-top:40px"><span class="form-section-icon"></span> Informations académiques</h3>
+
+        <div class="form-group">
+          <label for="{{ form.concours.id_for_label }}">Concours / Filière *</label>
+          {{ form.concours }}
+        </div>
+
+        <div class="form-group">
+          <label for="{{ form.other_info.id_for_label }}">Informations complémentaires</label>
+          {{ form.other_info }}
+        </div>
+
+        <h3 style="margin-top:40px"><span class="form-section-icon">�</span> Photo d'identité</h3>
+
+        <div class="form-group">
+          <label for="{{ form.photo.id_for_label }}">Photo (format JPG, PNG - max 2MB)</label>
+          {{ form.photo }}
+          <div id="photo-preview-container" style="margin-top:16px;display:none">
+            <img id="photo-preview" style="max-width:150px;border-radius:8px;border:2px solid var(--border)" src="" alt="Aperçu">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:24px">
+          <label style="display:flex;align-items:center;gap:12px;cursor:pointer">
+            <input type="checkbox" name="accept_terms" required style="width:auto;cursor:pointer">
+            <span>J'accepte les <a href="#" style="color:var(--primary-dark);text-decoration:underline">conditions générales</a> et certifie l'exactitude des informations fournies *</span>
+          </label>
+        </div>
+
+        <div class="registration-alert-info" style="margin-top:32px">
+          <strong> Important :</strong> Assurez-vous que toutes les informations sont correctes. Vous recevrez un email de confirmation avec votre fiche d'inscription en PDF.
+        </div>
+
+        <div style="margin-top:40px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+          <button class="btn registration-submit-btn" type="submit"> Valider mon inscription</button>
+          <a class="btn-outline" href="{% url 'home' %}" style="padding:18px 48px;font-size:1.1rem;text-decoration:none;display:inline-block;font-weight:700">✕ Annuler</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('{{ form.photo.id_for_label }}').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      document.getElementById('photo-preview').src = e.target.result;
+      document.getElementById('photo-preview-container').style.display = 'block';
+    }
+    reader.readAsDataURL(file);
+  }
+});
+</script>
+{% endblock %}
+
+

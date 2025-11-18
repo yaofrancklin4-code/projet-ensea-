@@ -1,0 +1,350 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Recherche Avancée - ENSEA{% endblock %}
+{% block content %}
+
+<div class="hero-compact">
+  <div class="container">
+    <h1>Centre de Recherche ENSEA</h1>
+    <p>Innovation et excellence scientifique en statistique et économie appliquée</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="research-nav">
+    <button class="research-tab active" data-tab="projets">Projets de Recherche</button>
+    <button class="research-tab" data-tab="publications">Publications</button>
+    <button class="research-tab" data-tab="equipes">Équipes</button>
+    <button class="research-tab" data-tab="partenariats">Partenariats</button>
+  </div>
+
+  <div class="tab-content active" id="projets">
+    <div class="research-grid">
+      <div class="research-card featured">
+        <div class="research-badge">🔥 En cours</div>
+        <h3>Intelligence Artificielle pour l'Analyse Économique</h3>
+        <p>Développement d'algorithmes d'IA pour la prédiction des tendances économiques en Afrique de l'Ouest.</p>
+        <div class="research-meta">
+          <span class="budget">Budget: 2.5M FCFA</span>
+          <span class="duration">2024-2026</span>
+        </div>
+        <div class="research-team">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="Chercheur">
+          <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face" alt="Chercheur">
+          <span>+3</span>
+        </div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-badge completed">✅ Terminé</div>
+        <h3>Modélisation des Marchés Financiers Africains</h3>
+        <p>Étude comparative des marchés boursiers d'Afrique subsaharienne avec modèles stochastiques avancés.</p>
+        <div class="research-meta">
+          <span class="budget">Budget: 1.8M FCFA</span>
+          <span class="duration">2022-2024</span>
+        </div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-badge">🚀 Nouveau</div>
+        <h3>Big Data et Développement Rural</h3>
+        <p>Application du machine learning pour optimiser les politiques agricoles en Côte d'Ivoire.</p>
+        <div class="research-meta">
+          <span class="budget">Budget: 3.2M FCFA</span>
+          <span class="duration">2025-2027</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="publications">
+    <div class="publications-list">
+      <div class="publication-item">
+        <div class="pub-type">Journal</div>
+        <h3>Machine Learning Applications in West African Economic Forecasting</h3>
+        <p class="pub-authors">Dr. Kouassi A., Prof. Diabaté M., Dr. Traoré S.</p>
+        <p class="pub-journal">African Journal of Statistics and Economics, Vol. 15, 2024</p>
+        <div class="pub-metrics">
+          <span class="citations">📊 45 citations</span>
+          <span class="impact">Impact: 2.3</span>
+        </div>
+      </div>
+
+      <div class="publication-item">
+        <div class="pub-type conference">Conférence</div>
+        <h3>Blockchain Technology for Financial Inclusion in Sub-Saharan Africa</h3>
+        <p class="pub-authors">Prof. Ouattara K., Dr. Kone F.</p>
+        <p class="pub-journal">International Conference on African Economics, Lagos 2024</p>
+        <div class="pub-metrics">
+          <span class="citations">📊 23 citations</span>
+          <span class="downloads">⬇️ 156 téléchargements</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="equipes">
+    <div class="teams-grid">
+      <div class="team-card">
+        <div class="team-header">
+          <h3>Équipe Économétrie</h3>
+          <span class="team-size">8 chercheurs</span>
+        </div>
+        <div class="team-leader">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60&h=60&fit=crop&crop=face" alt="Chef d'équipe">
+          <div>
+            <strong>Prof. Jean-Baptiste KOUASSI</strong>
+            <p>Directeur de recherche</p>
+          </div>
+        </div>
+        <div class="team-expertise">
+          <span class="expertise-tag">Séries temporelles</span>
+          <span class="expertise-tag">Modèles GARCH</span>
+          <span class="expertise-tag">Cointegration</span>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-header">
+          <h3>Équipe Data Science</h3>
+          <span class="team-size">6 chercheurs</span>
+        </div>
+        <div class="team-leader">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&h=60&fit=crop&crop=face" alt="Chef d'équipe">
+          <div>
+            <strong>Dr. Aminata DIABATÉ</strong>
+            <p>Responsable IA</p>
+          </div>
+        </div>
+        <div class="team-expertise">
+          <span class="expertise-tag">Machine Learning</span>
+          <span class="expertise-tag">Deep Learning</span>
+          <span class="expertise-tag">NLP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="partenariats">
+    <div class="partnerships-section">
+      <h3>Partenaires Internationaux</h3>
+      <div class="partners-grid">
+        <div class="partner-card">
+          <div class="partner-logo">🏛️</div>
+          <h4>Banque Mondiale</h4>
+          <p>Projets de développement économique</p>
+          <span class="partnership-type">Institutionnel</span>
+        </div>
+        
+        <div class="partner-card">
+          <div class="partner-logo">🎓</div>
+          <h4>MIT Sloan</h4>
+          <p>Échanges académiques et recherche</p>
+          <span class="partnership-type">Académique</span>
+        </div>
+        
+        <div class="partner-card">
+          <div class="partner-logo">💼</div>
+          <h4>McKinsey & Company</h4>
+          <p>Consulting et études de marché</p>
+          <span class="partnership-type">Privé</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.hero-compact {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: white;
+  padding: 60px 0;
+  text-align: center;
+}
+.research-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 40px;
+  border-bottom: 2px solid var(--border);
+  overflow-x: auto;
+}
+.research-tab {
+  padding: 12px 24px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.research-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 24px;
+}
+.research-card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  position: relative;
+  transition: transform 0.3s;
+}
+.research-card:hover {
+  transform: translateY(-4px);
+}
+.research-card.featured {
+  border: 2px solid var(--accent);
+  background: linear-gradient(135deg, #fff, #fef3c7);
+}
+.research-badge {
+  position: absolute;
+  top: -8px;
+  right: 16px;
+  background: var(--primary);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.research-badge.completed {
+  background: var(--success);
+}
+.research-meta {
+  display: flex;
+  gap: 16px;
+  margin: 16px 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.research-team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.research-team img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.publications-list {
+  space-y: 24px;
+}
+.publication-item {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary);
+  margin-bottom: 20px;
+}
+.pub-type {
+  display: inline-block;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.pub-type.conference {
+  background: var(--accent);
+  color: white;
+}
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.team-card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+.team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.team-size {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+}
+.team-leader {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.team-leader img {
+  border-radius: 50%;
+}
+.expertise-tag {
+  display: inline-block;
+  background: var(--border);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin: 2px;
+}
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+.partner-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+.partner-logo {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+.partnership-type {
+  background: var(--success);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  margin-top: 12px;
+  display: inline-block;
+}
+</style>
+
+<script>
+document.querySelectorAll('.research-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.research-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,114 @@
+﻿{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Programmes - ENSEA{% endblock %}
+{% block content %}
+
+<div class="container">
+  <h1 class="section-title">Nos Programmes de Formation</h1>
+  <p style="text-align:center;color:var(--muted);font-size:1.1rem;margin-bottom:40px">
+    L'ENSEA propose des formations d'ingénieurs de haut niveau dans les domaines de la statistique, l'économie appliquée et l'analyse de données.
+  </p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="badge badge-primary">Cycle Ingénieur</span>
+      <h3 style="margin-top:16px">Ingénieur Statisticien</h3>
+      <p><strong>Durée :</strong> 3 ans</p>
+      <p>Formation complète en statistique appliquée, analyse de données, modélisation économétrique et recherche opérationnelle.</p>
+      <ul style="margin-top:12px;color:var(--muted);font-size:0.9rem">
+        <li> Statistique descriptive et inférentielle</li>
+        <li> Économétrie et modélisation</li>
+        <li> Analyse de données et Big Data</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-primary">Cycle Ingénieur</span>
+      <h3 style="margin-top:16px">Économie Appliquée</h3>
+      <p><strong>Durée :</strong> 3 ans</p>
+      <p>Spécialisation en analyse économique, politique économique, développement et planification stratégique.</p>
+      <ul style="margin-top:12px;color:var(--muted);font-size:0.9rem">
+        <li> Macroéconomie et microéconomie</li>
+        <li> Politique économique</li>
+        <li> Développement économique</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-primary">Cycle Ingénieur</span>
+      <h3 style="margin-top:16px">Data Science</h3>
+      <p><strong>Durée :</strong> 3 ans</p>
+      <p>Formation aux technologies d'analyse de données : machine learning, intelligence artificielle, visualisation de données.</p>
+      <ul style="margin-top:12px;color:var(--muted);font-size:0.9rem">
+        <li> Machine Learning et IA</li>
+        <li> Visualisation de données</li>
+        <li> Bases de données avancées</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-success">Master Recherche</span>
+      <h3 style="margin-top:16px">Statistique Avancée</h3>
+      <p><strong>Durée :</strong> 2 ans</p>
+      <p>Programme de recherche en statistique avancée, modélisation stochastique et méthodes bayésiennes.</p>
+      <ul style="margin-top:12px;color:var(--muted);font-size:0.9rem">
+        <li> Recherche appliquée</li>
+        <li> Publications scientifiques</li>
+        <li> Projets innovants</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-success">Master Recherche</span>
+      <h3 style="margin-top:16px">Économétrie Appliquée</h3>
+      <p><strong>Durée :</strong> 2 ans</p>
+      <p>Spécialisation en économétrie avancée, modèles de prévision, analyse des séries temporelles et évaluation d'impact.</p>
+      <ul style="margin-top:12px;color:var(--muted);font-size:0.9rem">
+        <li> Modèles économétriques</li>
+        <li> Séries temporelles</li>
+        <li> Évaluation d'impact</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="badge badge-warning">Formation Continue</span>
+      <h3 style="margin-top:16px">Certifications Professionnelles</h3>
+      <p><strong>Durée :</strong> Variable</p>
+      <p>Formations courtes pour professionnels : Analyse de données, SAS, R, Python, SPSS, Tableau.</p>
+      <ul style="margin-top:12px;color:var(--muted);font-size:0.9rem">
+        <li> Formations sur mesure</li>
+        <li> Certifications reconnues</li>
+        <li> Horaires flexibles</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:48px;padding:32px;background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%);border-radius:16px">
+    <h2 style="color:var(--primary);margin-bottom:16px">� Conditions d'admission</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:24px">
+      <div>
+        <h4 style="color:var(--primary)">Cycle Ingénieur</h4>
+        <ul style="color:var(--muted)">
+          <li>Baccalauréat série C, D ou A2</li>
+          <li>Concours d'entrée écrit et oral</li>
+          <li>Dossier de candidature complet</li>
+          <li>Aptitudes en mathématiques</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--primary)">Master Recherche</h4>
+        <ul style="color:var(--muted)">
+          <li>Licence ou équivalent (Bac+3)</li>
+          <li>Étude de dossier</li>
+          <li>Entretien de motivation</li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="{% url 'registration' %}" class="btn">Postuler maintenant</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

@@ -1,0 +1,124 @@
+﻿{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Accueil - ENSEA{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <div>
+    <h1 data-translate="Bienvenue à l'ENSEA">Bienvenue à l'ENSEA</h1>
+    <p style="font-size:1.2rem;line-height:1.8" data-translate="Rejoignez l'excellence en statistique et économie appliquée. Inscrivez-vous dès maintenant au concours d'entrée 2025 et façonnez votre avenir.">Rejoignez l'excellence en statistique et économie appliquée. Inscrivez-vous dès maintenant au concours d'entrée 2025 et façonnez votre avenir.</p>
+    <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+      <a href="{% url 'registration' %}" class="btn" data-translate="S'inscrire maintenant">S'inscrire maintenant</a>
+      <a href="{% url 'about' %}" class="btn-outline" data-translate="Découvrir l'école">Découvrir l'école</a>
+      <a href="{% url 'programmes' %}" class="btn-outline" data-translate="Nos programmes">Nos programmes</a>
+    </div>
+    <div style="margin-top:24px;display:flex;gap:20px;flex-wrap:wrap">
+      <div style="color:var(--muted);font-weight:500" data-translate="60+ ans d'excellence">60+ ans d'excellence</div>
+      <div style="color:var(--muted);font-weight:500" data-translate="95% d'insertion">95% d'insertion</div>
+      <div style="color:var(--muted);font-weight:500" data-translate="Diplôme reconnu">Diplôme reconnu</div>
+    </div>
+  </div>
+  <div style="position:relative">
+    <img src="https://fr.pmadata.org/sites/default/files/styles/optimized/public/2019-07/CDI_ENSEA%20logo.jpg?itok=6jwROu-q" alt="ENSEA" style="height:160px;width:auto;border-radius:12px;filter:drop-shadow(0 10px 30px rgba(14,165,233,0.3))">
+  </div>
+</div>
+
+<div class="container">
+  <div class="stats">
+    <div class="stat-card">
+      <h2>60+</h2>
+      <p data-translate="Années d'excellence">Années d'excellence</p>
+    </div>
+    <div class="stat-card">
+      <h2>5000+</h2>
+      <p data-translate="Diplômés">Diplômés</p>
+    </div>
+    <div class="stat-card">
+      <h2>95%</h2>
+      <p data-translate="Taux d'insertion">Taux d'insertion</p>
+    </div>
+  </div>
+
+  <h2 class="section-title" data-translate="Pourquoi choisir l'ENSEA ?">Pourquoi choisir l'ENSEA ?</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3 data-translate="Formation d'excellence">Formation d'excellence</h3>
+      <p data-translate="Des programmes reconnus internationalement en statistique, économie appliquée et analyse de données.">Des programmes reconnus internationalement en statistique, économie appliquée et analyse de données.</p>
+    </div>
+    <div class="card">
+      <h3 data-translate="Enseignants qualifiés">Enseignants qualifiés</h3>
+      <p data-translate="Une équipe pédagogique expérimentée et des professionnels du secteur.">Une équipe pédagogique expérimentée et des professionnels du secteur.</p>
+    </div>
+    <div class="card">
+      <h3 data-translate="Insertion professionnelle">Insertion professionnelle</h3>
+      <p data-translate="Partenariats avec les grandes entreprises et accompagnement carrière.">Partenariats avec les grandes entreprises et accompagnement carrière.</p>
+    </div>
+    <div class="card">
+      <h3 data-translate="Rayonnement international">Rayonnement international</h3>
+      <p data-translate="Programmes d'échanges et coopérations avec des universités étrangères.">Programmes d'échanges et coopérations avec des universités étrangères.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title" style="margin-top:60px">� Témoignages de nos étudiants</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:56px">
+    <div style="background:white;padding:28px;border-radius:16px;box-shadow:0 8px 24px rgba(14,165,233,0.1);border-left:4px solid var(--primary)">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.5rem">�</div>
+        <div>
+          <strong style="color:var(--text)">Kouassi Jean</strong>
+          <p style="color:var(--muted);font-size:0.9rem">Promotion 2023 - Ingénieur Statisticien</p>
+        </div>
+      </div>
+      <p style="color:var(--muted);line-height:1.7;font-style:italic">"L'ENSEA m'a donné les compétences et la confiance nécessaires pour réussir. Aujourd'hui, je travaille chez Orange CI en tant qu'ingénieur réseau."</p>
+    </div>
+    <div style="background:white;padding:28px;border-radius:16px;box-shadow:0 8px 24px rgba(14,165,233,0.1);border-left:4px solid var(--accent)">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--primary));display:flex;align-items:center;justify-content:center;font-size:1.5rem">�</div>
+        <div>
+          <strong style="color:var(--text)">Aya Marie</strong>
+          <p style="color:var(--muted);font-size:0.9rem">Promotion 2022 - Analyste Statisticien</p>
+        </div>
+      </div>
+      <p style="color:var(--muted);line-height:1.7;font-style:italic">"Formation de qualité, enseignants compétents et ambiance exceptionnelle. L'ENSEA est vraiment une école d'excellence !"</p>
+    </div>
+    <div style="background:white;padding:28px;border-radius:16px;box-shadow:0 8px 24px rgba(14,165,233,0.1);border-left:4px solid var(--success)">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--success),var(--primary));display:flex;align-items:center;justify-content:center;font-size:1.5rem">�</div>
+        <div>
+          <strong style="color:var(--text)">Diallo Ibrahim</strong>
+          <p style="color:var(--muted);font-size:0.9rem">Promotion 2024 - Master 2</p>
+        </div>
+      </div>
+      <p style="color:var(--muted);line-height:1.7;font-style:italic">"Les laboratoires sont bien équipés et les projets pratiques nous préparent vraiment au monde professionnel. Je recommande vivement !"</p>
+    </div>
+  </div>
+
+  <div style="margin-top:56px;padding:48px;background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);border-radius:20px;text-align:center;box-shadow:0 15px 40px rgba(254,215,170,0.3);position:relative;overflow:hidden">
+    <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></svg>');opacity:0.3"></div>
+    <h2 style="color:#92400e;margin-bottom:16px;font-size:2.2rem;position:relative;z-index:1" data-translate="Inscriptions ouvertes !">Inscriptions ouvertes !</h2>
+    <p style="color:#78350f;font-size:1.2rem;margin-bottom:28px;position:relative;z-index:1" data-translate="Ne manquez pas votre chance de rejoindre la prochaine promotion. Les places sont limitées !">Ne manquez pas votre chance de rejoindre la prochaine promotion. Les places sont limitées !</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1">
+      <a href="{% url 'registration' %}" class="btn" style="background:white;color:var(--primary-dark);font-size:1.1rem;padding:16px 36px" data-translate="Commencer mon inscription">Commencer mon inscription</a>
+      <a href="{% url 'login' %}" class="btn-outline" style="border-color:#92400e;color:#92400e;background:rgba(255,255,255,0.2)" data-translate="Déjà inscrit ? Se connecter">Déjà inscrit ? Se connecter</a>
+    </div>
+    <div style="margin-top:24px;display:flex;gap:32px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1">
+      <div>
+        <strong style="color:#92400e;font-size:1.8rem;display:block">30 Juin</strong>
+        <span style="color:#78350f" data-translate="Date limite">Date limite</span>
+      </div>
+      <div>
+        <strong style="color:#92400e;font-size:1.8rem;display:block">15 000 FCFA</strong>
+        <span style="color:#78350f" data-translate="Frais de dossier">Frais de dossier</span>
+      </div>
+      <div>
+        <strong style="color:#92400e;font-size:1.8rem;display:block">15 Juillet</strong>
+        <span style="color:#78350f" data-translate="Début concours">Début concours</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+
+

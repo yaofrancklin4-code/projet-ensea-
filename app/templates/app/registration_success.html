@@ -1,0 +1,73 @@
+﻿{% extends 'app/base.html' %}
+{% block title %}Inscription réussie - ENSEA{% endblock %}
+{% block content %}
+
+<div class="container">
+  <div style="max-width:700px;margin:0 auto;text-align:center">
+    <div style="background:linear-gradient(135deg,#d1fae5 0%,#a7f3d0 100%);padding:60px 40px;border-radius:16px;margin-bottom:32px">
+      <div style="font-size:4rem;margin-bottom:20px"></div>
+      <h1 style="color:#065f46;margin-bottom:16px;font-size:2.2rem">Félicitations !</h1>
+      <p style="color:#047857;font-size:1.2rem;margin-bottom:8px">
+        <strong>{{ reg.first_name }} {{ reg.last_name }}</strong>
+      </p>
+      <p style="color:#059669;font-size:1.1rem">
+        Votre inscription au concours ENSEA a été enregistrée avec succès !
+      </p>
+    </div>
+
+    <div style="background:white;padding:32px;border-radius:12px;box-shadow:0 4px 20px rgba(30,58,138,0.08);text-align:left;margin-bottom:24px">
+      <h2 style="color:var(--primary);margin-bottom:20px;text-align:center"> Récapitulatif de votre inscription</h2>
+      
+      <div style="display:grid;gap:16px">
+        <div style="padding:16px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between">
+          <strong style="color:var(--muted)">Nom complet :</strong>
+          <span>{{ reg.first_name }} {{ reg.last_name }}</span>
+        </div>
+        <div style="padding:16px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between">
+          <strong style="color:var(--muted)">Email :</strong>
+          <span>{{ reg.email }}</span>
+        </div>
+        <div style="padding:16px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between">
+          <strong style="color:var(--muted)">Concours :</strong>
+          <span>{{ reg.concours }}</span>
+        </div>
+        <div style="padding:16px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between">
+          <strong style="color:var(--muted)">Date d'inscription :</strong>
+          <span>{{ reg.created_at|date:"d/m/Y à H:i" }}</span>
+        </div>
+      </div>
+    </div>
+
+    {% if reg.pk %}
+    <div style="background:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%);padding:32px;border-radius:12px;margin-bottom:24px">
+      <h3 style="color:var(--primary);margin-bottom:16px"> Votre fiche d'inscription</h3>
+      <p style="color:var(--muted);margin-bottom:24px">
+        Téléchargez votre fiche d'inscription en PDF. Ce document vous sera également envoyé par email.
+      </p>
+      <a href="{% url 'registration_pdf' reg.pk %}" class="btn" style="padding:14px 32px;font-size:1.05rem;text-decoration:none">
+         Télécharger ma fiche PDF
+      </a>
+    </div>
+    {% endif %}
+
+    <div class="alert alert-info" style="text-align:left">
+      <h4 style="margin-bottom:12px"> Prochaines étapes :</h4>
+      <ol style="margin:0;padding-left:20px;line-height:1.8">
+        <li>Vérifiez votre boîte email (y compris les spams)</li>
+        <li>Conservez précieusement votre fiche d'inscription</li>
+        <li>Préparez les documents complémentaires requis</li>
+        <li>Suivez les instructions pour le paiement des frais</li>
+        <li>Consultez régulièrement votre espace candidat</li>
+      </ol>
+    </div>
+
+    <div style="margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="{% url 'login' %}" class="btn" style="text-decoration:none;padding:12px 24px">Se connecter à mon espace</a>
+      <a href="{% url 'faq' %}" class="btn-outline" style="text-decoration:none;padding:12px 24px">Consulter la FAQ</a>
+      <a href="{% url 'home' %}" class="btn-outline" style="text-decoration:none;padding:12px 24px">Retour à l'accueil</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

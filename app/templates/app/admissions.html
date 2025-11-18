@@ -1,0 +1,245 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Admissions - ENSEA{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <div>
+    <h1>Processus d'Admission</h1>
+    <p>Votre parcours vers l'excellence commence ici</p>
+  </div>
+  <div class="hero-visual">
+    <div class="floating-card">
+      <div class="admission-steps">
+        <div class="step active">1</div>
+        <div class="step">2</div>
+        <div class="step">3</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-marker">📝</div>
+      <div class="timeline-content">
+        <h3>Inscription en ligne</h3>
+        <p class="timeline-date">Janvier - Mai 2025</p>
+        <p>Créez votre compte et complétez votre dossier de candidature avec tous les documents requis.</p>
+        <a href="{% url 'registration' %}" class="btn-sm">Commencer</a>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-marker">📚</div>
+      <div class="timeline-content">
+        <h3>Concours écrit</h3>
+        <p class="timeline-date">15-17 Juillet 2025</p>
+        <p>Épreuves en Mathématiques, Statistiques, Économie et Culture générale.</p>
+        <a href="#" class="btn-outline-sm">Programme détaillé</a>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-marker">🎤</div>
+      <div class="timeline-content">
+        <h3>Entretien oral</h3>
+        <p class="timeline-date">5-10 Août 2025</p>
+        <p>Entretien de motivation et présentation de projet pour les candidats admissibles.</p>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-marker">🎉</div>
+      <div class="timeline-content">
+        <h3>Résultats</h3>
+        <p class="timeline-date">20 Août 2025</p>
+        <p>Publication des résultats définitifs et procédure d'inscription administrative.</p>
+        <a href="{% url 'resultats' %}" class="btn-outline-sm">Consulter</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="admission-stats">
+    <div class="stat-card gradient-blue">
+      <h2>2,500</h2>
+      <p>Candidats par an</p>
+    </div>
+    <div class="stat-card gradient-green">
+      <h2>15%</h2>
+      <p>Taux d'admission</p>
+    </div>
+    <div class="stat-card gradient-orange">
+      <h2>95%</h2>
+      <p>Réussite aux examens</p>
+    </div>
+  </div>
+
+  <div class="requirements-section">
+    <h2 class="section-title">Conditions d'Admission</h2>
+    <div class="requirements-grid">
+      <div class="requirement-card">
+        <div class="req-icon">🎓</div>
+        <h3>Diplômes requis</h3>
+        <ul>
+          <li>Baccalauréat série C, D ou A2</li>
+          <li>Moyenne générale ≥ 12/20</li>
+          <li>Note en Mathématiques ≥ 14/20</li>
+        </ul>
+      </div>
+      
+      <div class="requirement-card">
+        <div class="req-icon">📄</div>
+        <h3>Documents</h3>
+        <ul>
+          <li>Copie certifiée du baccalauréat</li>
+          <li>Relevés de notes</li>
+          <li>Certificat de nationalité</li>
+          <li>Photo d'identité récente</li>
+        </ul>
+      </div>
+      
+      <div class="requirement-card">
+        <div class="req-icon">💰</div>
+        <h3>Frais</h3>
+        <ul>
+          <li>Dossier de candidature : 15 000 FCFA</li>
+          <li>Frais de concours : 25 000 FCFA</li>
+          <li>Non remboursables</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <h2>Prêt à rejoindre l'ENSEA ?</h2>
+    <p>Commencez votre inscription dès maintenant</p>
+    <a href="{% url 'registration' %}" class="btn-large">S'inscrire au concours</a>
+  </div>
+</div>
+
+<style>
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 30px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--primary), var(--accent));
+  border-radius: 2px;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+  padding-left: 80px;
+}
+.timeline-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 60px;
+  background: white;
+  border: 4px solid var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.timeline-content {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  border-left: 4px solid var(--primary);
+}
+.timeline-date {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+.btn-sm, .btn-outline-sm {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 12px;
+}
+.btn-sm {
+  background: var(--primary);
+  color: white;
+}
+.btn-outline-sm {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+.admission-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin: 60px 0;
+}
+.gradient-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.gradient-green { background: linear-gradient(135deg, #10b981, #059669); }
+.gradient-orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.requirements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.requirement-card {
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.3s;
+}
+.requirement-card:hover {
+  transform: translateY(-4px);
+}
+.req-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+.cta-section {
+  text-align: center;
+  padding: 60px 40px;
+  background: linear-gradient(135deg, var(--primary-light), var(--accent));
+  border-radius: 20px;
+  margin-top: 60px;
+}
+.btn-large {
+  padding: 20px 40px;
+  font-size: 1.2rem;
+  background: var(--primary-dark);
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+  display: inline-block;
+  margin-top: 20px;
+  transition: all 0.3s;
+}
+.btn-large:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+@media(max-width: 768px) {
+  .timeline::before { left: 20px; }
+  .timeline-item { padding-left: 60px; }
+  .timeline-marker { width: 40px; height: 40px; font-size: 1.2rem; }
+}
+</style>
+{% endblock %}

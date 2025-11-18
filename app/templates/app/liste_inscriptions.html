@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Inscriptions - ENSEA</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: #f8fafc; }
+        .header { background: linear-gradient(135deg, #0ea5e9 0%, #0c4a6e 100%); color: white; padding: 2rem; text-align: center; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .stat-card { background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .stat-card h3 { font-size: 2rem; color: #0ea5e9; margin-bottom: 0.5rem; }
+        .stat-card p { color: #64748b; font-size: 0.9rem; }
+        .table-container { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; }
+        thead { background: #0ea5e9; color: white; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        tbody tr:hover { background: #f1f5f9; }
+        .badge { padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .badge-pending { background: #fed7aa; color: #92400e; }
+        .badge-validated { background: #86efac; color: #14532d; }
+        .badge-rejected { background: #fca5a5; color: #7f1d1d; }
+        .btn { padding: 0.5rem 1rem; background: #0ea5e9; color: white; text-decoration: none; border-radius: 6px; font-size: 0.9rem; }
+        .btn:hover { background: #0284c7; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📋 Liste des Inscriptions</h1>
+        <p>Base de données SQLite3 - ENSEA 2025</p>
+    </div>
+
+    <div class="container">
+        <div style="background: white; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <form method="get" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <input type="text" name="search" placeholder="Rechercher (nom, email...)" value="{{ search }}" style="flex: 1; min-width: 250px; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 6px;">
+                <select name="status" style="padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 6px;">
+                    <option value="">Tous les statuts</option>
+                    <option value="PENDING" {% if status_filter == 'PENDING' %}selected{% endif %}>En attente</option>
+                    <option value="VALIDATED" {% if status_filter == 'VALIDATED' %}selected{% endif %}>Validé</option>
+                    <option value="REJECTED" {% if status_filter == 'REJECTED' %}selected{% endif %}>Rejeté</option>
+                </select>
+                <button type="submit" class="btn">🔍 Rechercher</button>
+                <a href="{% url 'liste_inscriptions' %}" class="btn" style="background: #64748b;">Réinitialiser</a>
+            </form>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>{{ inscriptions.paginator.count }}</h3>
+                <p>Total résultats</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ inscriptions.number }}</h3>
+                <p>Page actuelle</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ inscriptions.paginator.num_pages }}</h3>
+                <p>Total pages</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>N° Dossier</th>
+                        <th>Nom Complet</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Concours</th>
+                        <th>Statut</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for inscription in inscriptions %}
+                    <tr>
+                        <td><strong>{{ inscription.get_registration_number }}</strong></td>
+                        <td>{{ inscription.get_full_name }}</td>
+                        <td>{{ inscription.email }}</td>
+                        <td>{{ inscription.phone|default:"N/A" }}</td>
+                        <td>{{ inscription.concours }}</td>
+                        <td>
+                            <span class="badge badge-{{ inscription.status|lower }}">
+                                {{ inscription.get_status_display }}
+                            </span>
+                        </td>
+                        <td>{{ inscription.created_at|date:"d/m/Y H:i" }}</td>
+                        <td>
+                            <a href="{% url 'registration_pdf' inscription.pk %}" class="btn">PDF</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 2rem; color: #64748b;">
+                            Aucune inscription trouvée
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if inscriptions.has_other_pages %}
+        <div style="background: white; padding: 1.5rem; border-radius: 12px; margin-top: 2rem; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
+                {% if inscriptions.has_previous %}
+                    <a href="?page=1{% if search %}&search={{ search }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}" class="btn" style="background: #64748b;">« Première</a>
+                    <a href="?page={{ inscriptions.previous_page_number }}{% if search %}&search={{ search }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}" class="btn" style="background: #64748b;">‹ Précédente</a>
+                {% endif %}
+                
+                <span style="padding: 0.5rem 1rem; background: #f1f5f9; border-radius: 6px; font-weight: 600;">
+                    Page {{ inscriptions.number }} sur {{ inscriptions.paginator.num_pages }}
+                </span>
+                
+                {% if inscriptions.has_next %}
+                    <a href="?page={{ inscriptions.next_page_number }}{% if search %}&search={{ search }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}" class="btn" style="background: #64748b;">Suivante ›</a>
+                    <a href="?page={{ inscriptions.paginator.num_pages }}{% if search %}&search={{ search }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}" class="btn" style="background: #64748b;">Dernière »</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="{% url 'home' %}" class="btn">← Retour à l'accueil</a>
+            <a href="/admin/" class="btn" style="background: #f59e0b; margin-left: 1rem;">🔐 Interface Admin</a>
+            <a href="{% url 'statistics' %}" class="btn" style="background: #10b981; margin-left: 1rem;">📊 Statistiques</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+.tables                              -- Voir toutes les tables
+SELECT * FROM app_registration;      -- Voir les inscriptions
+.exit                                -- Quitter
+

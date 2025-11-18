@@ -1,0 +1,164 @@
+﻿{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}Mon Espace - ENSEA{% endblock %}
+{% block content %}
+
+<div class="container">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px">
+    <div>
+      <h1 style="color:var(--primary);margin-bottom:8px">Bonjour, {{ user.first_name|default:"Candidat" }} �</h1>
+      <p style="color:var(--muted)">Bienvenue dans votre espace candidat</p>
+    </div>
+    <a href="#" class="btn-outline">Se déconnecter</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card" style="background:linear-gradient(135deg,var(--success),#059669)">
+      <h2>✓</h2>
+      <p>Inscription validée</p>
+    </div>
+    <div class="stat-card" style="background:linear-gradient(135deg,var(--accent),#ea580c)">
+      <h2>3</h2>
+      <p>Documents manquants</p>
+    </div>
+    <div class="stat-card" style="background:linear-gradient(135deg,var(--primary-light),var(--primary))">
+      <h2>15</h2>
+      <p>Jours avant le concours</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:32px">
+    <div>
+      <div style="background:white;padding:28px;border-radius:12px;border:1px solid var(--border);margin-bottom:24px">
+        <h2 style="color:var(--primary);margin-bottom:20px">� Mon dossier de candidature</h2>
+        
+        <div style="margin-bottom:20px;padding:16px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong>Numéro de candidat</strong>
+            <p style="color:var(--muted);margin-top:4px">ENSEA2025-001234</p>
+          </div>
+          <span class="badge badge-success">Validé</span>
+        </div>
+
+        <div style="margin-bottom:20px;padding:16px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong>Filière choisie</strong>
+            <p style="color:var(--muted);margin-top:4px">Génie Informatique</p>
+          </div>
+          <span class="badge badge-primary">Confirmé</span>
+        </div>
+
+        <div style="margin-bottom:20px;padding:16px;background:#f8fafc;border-radius:8px;display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong>Centre d'examen</strong>
+            <p style="color:var(--muted);margin-top:4px">Campus ENSEA - Abidjan</p>
+          </div>
+          <span class="badge badge-primary">Assigné</span>
+        </div>
+
+        <h3 style="color:var(--primary);margin:24px 0 16px">� Documents requis</h3>
+        
+        <div style="margin-bottom:12px;padding:14px;background:#d1fae5;border-radius:8px;display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="color:#059669;font-size:1.3rem"></span>
+            <span>Photo d'identité</span>
+          </div>
+          <a href="#" style="color:var(--primary);text-decoration:none;font-size:0.9rem">Voir</a>
+        </div>
+
+        <div style="margin-bottom:12px;padding:14px;background:#fed7aa;border-radius:8px;display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="color:#ea580c;font-size:1.3rem"></span>
+            <span>Copie du baccalauréat</span>
+          </div>
+          <a href="#" class="btn" style="padding:6px 16px;font-size:0.85rem">Télécharger</a>
+        </div>
+
+        <div style="margin-bottom:12px;padding:14px;background:#fed7aa;border-radius:8px;display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="color:#ea580c;font-size:1.3rem"></span>
+            <span>Certificat de nationalité</span>
+          </div>
+          <a href="#" class="btn" style="padding:6px 16px;font-size:0.85rem">Télécharger</a>
+        </div>
+
+        <div style="margin-bottom:12px;padding:14px;background:#fed7aa;border-radius:8px;display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="color:#ea580c;font-size:1.3rem"></span>
+            <span>Reçu de paiement</span>
+          </div>
+          <a href="#" class="btn" style="padding:6px 16px;font-size:0.85rem">Télécharger</a>
+        </div>
+      </div>
+
+      <div style="background:white;padding:28px;border-radius:12px;border:1px solid var(--border)">
+        <h2 style="color:var(--primary);margin-bottom:20px"> Calendrier important</h2>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="padding:16px;background:#eff6ff;border-left:4px solid var(--primary);border-radius:8px">
+            <strong style="color:var(--primary)">15 Juillet 2025</strong>
+            <p style="color:var(--muted);margin-top:4px">Début des épreuves écrites</p>
+          </div>
+          <div style="padding:16px;background:#fef3c7;border-left:4px solid var(--accent);border-radius:8px">
+            <strong style="color:#92400e">25 Juillet 2025</strong>
+            <p style="color:#78350f;margin-top:4px">Publication des résultats écrits</p>
+          </div>
+          <div style="padding:16px;background:#eff6ff;border-left:4px solid var(--primary);border-radius:8px">
+            <strong style="color:var(--primary)">5 Août 2025</strong>
+            <p style="color:var(--muted);margin-top:4px">Épreuves orales (admissibles)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="background:linear-gradient(135deg,var(--primary),var(--primary-light));color:white;padding:24px;border-radius:12px;margin-bottom:24px">
+        <h3 style="margin-bottom:16px"> Progression</h3>
+        <div style="background:rgba(255,255,255,0.2);height:12px;border-radius:20px;overflow:hidden;margin-bottom:12px">
+          <div style="background:white;height:100%;width:60%;border-radius:20px"></div>
+        </div>
+        <p style="font-size:0.9rem;opacity:0.9">60% complété</p>
+      </div>
+
+      <div style="background:white;padding:24px;border-radius:12px;border:1px solid var(--border);margin-bottom:24px">
+        <h3 style="color:var(--primary);margin-bottom:16px"> Notifications</h3>
+        <div style="padding:12px;background:#fef3c7;border-radius:8px;margin-bottom:12px">
+          <p style="font-size:0.9rem;color:#78350f"><strong>Nouveau :</strong> Convocation disponible</p>
+          <span style="font-size:0.8rem;color:#92400e">Il y a 2 heures</span>
+        </div>
+        <div style="padding:12px;background:#eff6ff;border-radius:8px;margin-bottom:12px">
+          <p style="font-size:0.9rem;color:#1e40af"><strong>Rappel :</strong> Documents manquants</p>
+          <span style="font-size:0.8rem;color:#1e3a8a">Il y a 1 jour</span>
+        </div>
+        <div style="padding:12px;background:#f8fafc;border-radius:8px">
+          <p style="font-size:0.9rem;color:var(--muted)">Inscription validée avec succès</p>
+          <span style="font-size:0.8rem;color:var(--muted)">Il y a 3 jours</span>
+        </div>
+      </div>
+
+      <div style="background:white;padding:24px;border-radius:12px;border:1px solid var(--border)">
+        <h3 style="color:var(--primary);margin-bottom:16px"> Liens utiles</h3>
+        <a href="#" style="display:block;padding:10px;color:var(--primary);text-decoration:none;border-radius:6px;margin-bottom:8px;transition:background 0.2s">
+           Télécharger ma convocation
+        </a>
+        <a href="#" style="display:block;padding:10px;color:var(--primary);text-decoration:none;border-radius:6px;margin-bottom:8px;transition:background 0.2s">
+          � Programme du concours
+        </a>
+        <a href="{% url 'faq' %}" style="display:block;padding:10px;color:var(--primary);text-decoration:none;border-radius:6px;margin-bottom:8px;transition:background 0.2s">
+           FAQ
+        </a>
+        <a href="{% url 'contact' %}" style="display:block;padding:10px;color:var(--primary);text-decoration:none;border-radius:6px;transition:background 0.2s">
+           Contacter le support
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+a[href="#"]:hover {
+  background: #f8fafc;
+}
+</style>
+{% endblock %}
+
+
